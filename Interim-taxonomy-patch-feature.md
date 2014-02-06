@@ -8,8 +8,13 @@ to the [[Open Tree Taxonomy]] (OTT).
 
 <a name="intro_patch_files"/>
 ## Introduction to patch files
+The taxonomies produced by the taxonomy build process are riddled with errors. Some of these errors are inherited from the input taxonomies, while others are artifacts of merging, such as taxa in input taxonomy B being paraphyletic relative to a higher priority taxonomy B.
+
+This file describes the 'interim patch feature' based on tab-delimited tables of patches.  We are also experimenting with a patch language that is more script-like, described
+[here](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/doc/scripting.md>).
+
 Patches reside in a series of patch files, which are kept in the
-'opentree' git repository (see
+'reference-taxonomy' git repository (see
 <https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/feed/ott/edits> ).
 The order in which the patch files are processed is not defined, but
 within each patch file the patches are processed in order from top to
@@ -17,13 +22,13 @@ bottom.
 
 In the process of constructing a new version of the taxonomy (OTT), patches are applied after
 the source taxonomies (NCBI, GBIF, ...) are algorithmically combined,
-but before OTT identifiers are assigned (or reassigned) to taxa.
+but before unique taxon identifiers (OTT ids) are assigned (or reassigned) to taxa.
 Patches can therefore refer to parts of any of the input taxonomies,
 or to details of the way in which they were combined.
 
 <a name="adding_editing_taxa"/>
 ## Adding / editing taxa in OTT
-In order to add / modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
+In order to add or modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
 
 Names of patch files should end in '.tsv' (for tab-separated values).
 
