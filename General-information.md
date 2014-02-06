@@ -1,23 +1,19 @@
-!!! Do not edit this page - the content is now maintained in the reference-taxonomy repo wiki
-
 This page describes the taxonomy used by the Open Tree of Life project.
 
-Some of us were not fond of the name "OTToL," so I'm using a new acronym "OTT" (Open Tree taxonomy), but it's the same idea.
-
-The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). There is a list of requirements for potential new inputs into OTT, see below.
+The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). Index Fungorum and IRMNG are being incorporated. There is a list of requirements for potential new inputs into OTT, see below.
 
 ## Gotchas
 This taxonomy is not authoritative by any stretch of the imagination. It is a product of expedience meant to fill the particular immediate needs of Open Tree of Life, nothing else.
 
 Mistakes might come from any of the sources (NCBI Taxonomy, GBIF) or introduced by us.
 
-When there is any question about parent/child taxon relationships NCBI always takes precedence over GBIF.  
+When there is any question about parent/child taxon relationships higher-priority taxonomies always take precedence over lower-priority ones.  SILVA and Index Fungorum are highest priority, then NCBI, GBIF, and IRMNG, in that order.  
 
-When mapping GBIF to NCBI, if a name occurring in both places is deemed to be a match, all of the GBIF children that don't map to some other NCBI taxon are added as children of the merged node.  Usually that will mean all of them, but there are a number of cases (about 1500) where the GBIF taxon is "paraphyletic" and the decision as to where to place the children (when they don't already belong to the corresponding NCBI taxon) is somewhat arbitrary.
+When mapping a source taxonomy into the union taxonomy, if a name occurring in both places is deemed to be a match, all of the source children that don't map to some other union taxon are added as children of the union node.  Usually that will mean all of them, but there are a number of cases (about 1500) where the source taxon is "paraphyletic" and the decision as to where to place the children (when they don't already belong to the corresponding union taxon) is somewhat arbitrary.
 
-A name is sometimes judged by a process of elimination as naming a single unified taxon - that is, there is no reason to think there's only one taxon instead of two, other than that they have the same name; but no evidence to the contrary either. This is the case for about 4000 tips (usually species) and 500 internal taxa. Although I'm not aware of counterexamples, this kind of argument is weak (especially in the case of genera) and the name might in fact name two different taxa homonymously, one from each source taxonomy.
+A name is sometimes judged by a process of elimination as naming a single unified taxon - that is, there is no reason to think there's only one taxon instead of two, other than two that happen to have the same name; but no evidence to the contrary either. This is the case for about 4000 tips (usually species) and 500 internal taxa. This kind of argument is weak (especially in the case of genera) and the name might in fact name two different taxa homonymously, one from each source taxonomy. Many examples have been found and for now they are corrected manually.
 
-Contrariwise, sometimes there is evidence that a name means different taxa in NCBI and GBIF, with no evidence it only names one taxon, and so the merge process creates homonyms that weren't homonyms in either input taxonomy. This determination is heuristic and may be wrong in some causes (in fact, probably most of the time; typical example: Parauronematidae), with the effect that a single taxon appears to occur in multiple places in the tree.  There are about 6000 of these names.
+Contrariwise, sometimes there is evidence that a name means different taxa in different sources, with no evidence it only names one taxon, and so the merge process creates homonyms that weren't homonyms in either input taxonomy. This determination is heuristic and may be wrong in some causes (in fact, probably most of the time; typical example: Parauronematidae), with the effect that a single taxon appears to occur in multiple places in the tree.  There are about 6000 of these names.
 
 ## Representation
 
@@ -66,11 +62,7 @@ Currently this is probably only readable by me (JAR).  Can be used for diagnosin
 ## Future work
 
 * Incorporate additions from source trees proposed via treemachine and/or phylografter, as needed
-* Update to newer version of GBIF
-* Propagate provenance provided by GBIF
-* Add other taxonomies?
-* Manual corrections?
-* GBIF synonyms ??
+* Add more source taxonomies
 * Taxonomy level metadata
 
 ## Requirements
