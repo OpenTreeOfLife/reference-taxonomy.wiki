@@ -1,5 +1,5 @@
 The patch facility permits custom additions and repairs
-to the [[Open Tree Taxonomy]] (OTT). 
+to the Open Tree reference taxonomy (OTT). 
 
 [Introduction to patch files](#intro_patch_files)  
 [Modifying OTT](#adding_editing_taxa)  
