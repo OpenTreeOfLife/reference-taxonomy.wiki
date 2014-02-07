@@ -8,7 +8,7 @@ to the Open Tree reference taxonomy (OTT).
 
 <a name="intro_patch_files"/>
 ## Introduction to patch files
-The taxonomies produced by the taxonomy build process are riddled with errors. Some of these errors are inherited from the input taxonomies, while others are artifacts of merging, such as taxa in input taxonomy B being paraphyletic relative to a higher priority taxonomy B.
+The taxonomies produced by the taxonomy build process are riddled with errors. Some of these errors are inherited from the input taxonomies, while others are artifacts of merging, such as taxa in lower priority input taxonomy B being paraphyletic relative to a higher priority input taxonomy A.
 
 This file describes the 'interim patch feature' based on tab-delimited tables of patches.  We are also experimenting with a patch language that is more script-like, described
 [here](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/doc/scripting.md>).
