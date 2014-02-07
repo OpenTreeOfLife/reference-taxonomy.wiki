@@ -117,7 +117,7 @@ Examples
 
 The system currently (Sept 2013) knows about the above four databases (ncbi: gbif: IF: MB:).  Other source prefixes can be added on request.  Submit the request as an issue in 
 the 'opentree' issue tracker
-<https://github.com/OpenTreeOfLife/opentree/issues>.
+<https://github.com/OpenTreeOfLife/reference-taxonomy/issues>.
 Absent any other kind of provenance, provide a URL that goes to an 
 explanation of the name.
 
