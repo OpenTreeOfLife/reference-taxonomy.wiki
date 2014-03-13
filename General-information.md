@@ -1,11 +1,11 @@
 This page describes the taxonomy used by the Open Tree of Life project.
 
-The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), and the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/). Index Fungorum and IRMNG are being incorporated. There is a list of requirements for potential new inputs into OTT, see below.
+The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/), Index Fungorum, IRMNG, and a few others. There is a list of requirements for potential new inputs into OTT, see below.
 
 ## Gotchas
 This taxonomy is not authoritative by any stretch of the imagination. It is a product of expedience meant to fill the particular immediate needs of Open Tree of Life, nothing else.
 
-Mistakes might come from any of the sources (NCBI Taxonomy, GBIF) or introduced by us.
+Mistakes might come from any of the source taxonomies or introduced by us.
 
 When there is any question about parent/child taxon relationships higher-priority taxonomies always take precedence over lower-priority ones.  SILVA and Index Fungorum are highest priority, then NCBI, GBIF, and IRMNG, in that order.  
 
@@ -20,7 +20,7 @@ Contrariwise, sometimes there is evidence that a name means different taxa in di
 [TBD: Move this information to the 'interim taxonomy file format' page!]
 
 ### Taxonomy
-File ott2.0/taxonomy = the taxonomy itself.  There is one row per taxon.  The column separator (following NCBI's example) is tab-stroke-tab.
+File taxonomy.tsv = the taxonomy itself.  There is one row per taxon.  The column separator (following NCBI's example) is tab-stroke-tab.
 
 Columns:
 
@@ -34,28 +34,30 @@ Columns:
 
 
 ### Synonyms
-File ott2.0/synonyms -
+File synonyms.tsv -
 this is a simple mapping of synonym to OTT identifier. The content derives from NCBI; currently we don't harvest synonyms from GBIF (although it has a ton of them). Two columns, separated by tab-stroke-tab:
 
 1. Name
 1. OTT identifier
 
 ### Deprecated
-File ott2.0/deprecated - taxa that are in version 1.0 but need to be deleted because they were deemed incorrect in some regard (incorrectly placed, ambiguous, synonyms, etc)
+File deprecated.tsv - taxa that are in version 1.0 but need to be deleted because they were deemed incorrect in some regard (incorrectly placed, ambiguous, synonyms, etc)
 
 Column separator is just tab (beware!).
 Of primary interest is the first column, which is an OTT identifier for a taxon in a previous version of OTT/OTToL, that in this version has been deprecated.  Any uses of such an id ought to be reprocessed by a TNRS or similar mechanism.
 
 ### Aux (Pre-OTToL mapping)
-File ott2.0/aux - mapping of PreOTToL ids into OTT 2.0.  There is an entry for every PreOTToL id that maps to OTT 2.0, and in addition entries for PreOTToL ids for which the OTToL 1.0 file provided a mapping.
+File aux.tsv - mapping of PreOTToL ids into OTT 2.0.  There is an entry for every PreOTToL id that maps to OTT 2.0, and in addition entries for PreOTToL ids for which the OTToL 1.0 file provided a mapping.
 Column separator is tab.
+
+No longer maintained.
 
 1. PreOTToL identifier
 1. OTT identifier, if the PreOTToL id maps to OTT 2.0, or empty, if OTToL gave a mapping of the PreOTToL id to OTToL 1.0 but there is no mapping to OTT 2.0.
 1. Comment
 
 ### Log file
-File ott2.0/log - detailed trace of merge algorithm for those names for which the process was "interesting".
+File log.tsv - detailed trace of merge algorithm for those names for which the process was "interesting".
 Currently this is probably only readable by me (JAR).  Can be used for diagnosing problems and explaining mapping decisions.
 
 
