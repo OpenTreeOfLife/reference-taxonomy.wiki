@@ -17,7 +17,7 @@ Contrariwise, sometimes there is evidence that a name means different taxa in di
 
 ## Representation
 
-[TBD: Move this information to the 'interim taxonomy file format' page!]
+[TBD: Move this information to the [[Interim taxonomy file format]] page!]
 
 ### Taxonomy
 File taxonomy.tsv = the taxonomy itself.  There is one row per taxon.  The column separator (following NCBI's example) is tab-stroke-tab.
