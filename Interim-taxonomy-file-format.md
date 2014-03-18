@@ -15,23 +15,22 @@ All files  use the UTF-8 character encoding.  Native taxonomy files often use so
 
 ## Taxonomy
 
-File taxonomy.tsv has the following format:
+### File `taxonomy.tsv`
 
-Four required columns, each column followed by tab - vertical bar - tab.
+Four required columns, each column followed by tab - vertical bar - tab (even for the last column, which is unlike NCBI).
 
-There should be a header row, which looks like:
+A header row of column names is recommended, but not required (for `Smasher`). If provided, it looks like:
 
     uid	|	parent_uid	|	name	|	rank	|	
 
-Followed by one row per taxon.
+All following rows are one row per taxon
 
-Column 1: identifier - an identifier for the taxon, unique within this file.  Should be native accession number whenever possible.  Usually this is an integer, but it need not be.
+**Columns:**
 
-Column 2: parent taxon identifier, or the empty string if there is no parent (it's a root).
-
-Column 3: name - arbitrary text for the taxon name; not necessarily unique within the file.
-
-Column 4: rank, e.g. species, family, class.  Should be all lower case.  If no rank is assigned, or the rank is unknown, put "no rank".
+* **Column 1**: identifier - an identifier for the taxon, unique within this file.  Should be native accession number whenever possible.  Usually this is an integer, but it need not be.
+* **Column 2**: parent taxon identifier, or the empty string if there is no parent (it's a root).
+* **Column 3**: name - arbitrary text for the taxon name; not necessarily unique within the file.
+* **Column 4**: rank, e.g. species, family, class.  Should be all lower case.  If no rank is assigned, or the rank is unknown, put "no rank".
 
 Example (from NCBI):
 
