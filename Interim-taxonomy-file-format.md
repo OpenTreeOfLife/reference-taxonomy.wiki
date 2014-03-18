@@ -7,7 +7,7 @@ The format derives from NCBI and is intentionally rudimentary because our needs 
 Each source taxonomy (NCBI, GBIF, Index Fungorum, ...) has its own script that converts its
 native format into this format.
 
-There is one directory per taxonomy.  The contents of the directory are files with fixed names.  Example: mycobank/taxonomy.tsv, mycobank/synonyms.tsv, mycobank/about.md.
+A taxonomy consists of a directory of files with fixed names.  Example: `mycobank/taxonomy.tsv`, `mycobank/synonyms.tsv`, `mycobank/about.md`.
 
 ## Character encoding
 
