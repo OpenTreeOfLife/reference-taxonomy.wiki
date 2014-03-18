@@ -68,6 +68,4 @@ When using information from changing sources (databases) the date or dates of re
 
 ***
 
-This page was copied from
-https://github.com/OpenTreeOfLife/opentree/wiki/Interim-taxonomy-file-format
-on 2014-02-06.
+_This page was originally part of the [open tree wiki](https://github.com/OpenTreeOfLife/opentree/wiki/Interim-taxonomy-file-format), and was transferred, since then maintained here on 2014-02-06._
