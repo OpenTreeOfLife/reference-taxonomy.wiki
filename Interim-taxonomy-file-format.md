@@ -47,7 +47,7 @@ Example (from NCBI):
 
 Usually there are synonyms.  These go into a second file, `synonyms.tsv`.  This file must have a header row
 
-        uid	|	parent_uid	|	name	|	rank	|	
+        uid	|	name	|	type	|	rank	|	
 
 The header is necessary because it designates the order of the columns, which can sometimes change. These are the four columns:
 
