@@ -1,6 +1,6 @@
 This page describes the format used to represent the taxonomies that are the inputs and outputs of the Open Tree of Life taxonomy build system.
 
-The format is intentionally rudimentary because our needs are minimal; I think the format derives from NCBI. A better format to use might be Darwin Core Archive, which is what's used by GBIF.  TBD.
+The format derives from NCBI and is intentionally rudimentary because our needs are minimal. A better format to use in the long run might be [Darwin Core Archive](https://code.google.com/p/gbif-ecat/wiki/DwCArchive), which is what is used by GBIF, EOL, and the Global Names Architecture (GNA).
 
 ***
 
