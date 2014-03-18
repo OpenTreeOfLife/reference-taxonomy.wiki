@@ -45,7 +45,7 @@ Example (from NCBI):
 
 ## Synonyms
 
-Usually there are synonyms.  These go into a second file, synonyms.tsv.  This file must have a header row
+Usually there are synonyms.  These go into a second file, `synonyms.tsv`.  This file must have a header row
 
         uid	|	parent_uid	|	name	|	rank	|	
 
@@ -62,9 +62,9 @@ Example from NCBI:
 
 ## Metadata
 
-Overall metadata for the taxonomy should be placed in a file as well.  The metadata format is still under development, so for now you should create a markdown or plain text file called 'about.md' in the same directory as  taxonomy.tsv and synonyms.tsv files.  The file should give the source of the taxonomy (article or database) as a URL and any other descriptive information that's available.  The purpose of the metadata is not just explanatory but also to explain how to check the correctness of the taxonomy against its source and make corrections and other improvements should the source be updated.
+Overall metadata for the taxonomy is placed in a separate file.  The metadata format is currently under development. `Smasher` generates this in JSON format as `about.json`, but this file is currently not used programmatically, and is in the process of being overhauled. When generating a taxonomy according to this format in external tools, for now it is best to simply write a markdown or plain text file called `about.md` (in the same directory as `taxonomy.tsv` and `synonyms.tsv`).
 
-When using information from changing sources (databases) the date or dates of retrieval should be recorded.
+The metadata provided in the file should include the source of the taxonomy (article or database) as a URL and any other descriptive information that's available.  The purpose of the metadata is not just explanatory but also to explain how to check the correctness of the taxonomy against its source and make corrections and other improvements should the source be updated. When using information from changing sources (databases) the date or dates of retrieval should be recorded.
 
 ***
 
