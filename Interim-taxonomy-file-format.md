@@ -49,18 +49,12 @@ Usually there are synonyms.  These go into a second file, synonyms.tsv.  This fi
 
         uid	|	parent_uid	|	name	|	rank	|	
 
-Thereafter there are four columns:
+The header is necessary because it designates the order of the columns, which can sometimes change. These are the four columns:
 
-Column 1: uid - the id for the taxon (from the taxonomy file) that
-this synonym resolves to
-
-Column 2: name - the synonymic taxon name
-
-Column 3: type - typically will be 'synonym' but could be any of the
-NCBI synonym types (authority, common name, etc.)
-
-Column 4: I don't know what this is for.  Seems to always be empty,
-and is ignored by taxonomy synthesis.
+* _uid_ - the id for the taxon (from the taxonomy file) that this synonym resolves to
+* _name_ - the synonymic taxon name
+* _type_ - typically will be 'synonym' but could be any of the NCBI synonym types (authority, common name, etc.)
+* _rank_ - currently ignored for taxonomy synthesis.
 
 Example from NCBI:
 
