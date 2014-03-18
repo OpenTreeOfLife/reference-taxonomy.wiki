@@ -27,10 +27,10 @@ All following rows are one row per taxon
 
 **Columns:**
 
-# _identifier_ - an identifier for the taxon, unique within this file.  Should be native accession number whenever possible.  Usually this is an integer, but it need not be.
-# _parent taxon identifier_ or the empty string if there is no parent (i.e., it's a root).
-# _name_ - arbitrary text for the taxon name; not necessarily unique within the file.
-# _rank_, e.g. species, family, class.  Should be all lower case.  If no rank is assigned, or the rank is unknown, put "no rank".
+1. _identifier_ - an identifier for the taxon, unique within this file.  Should be native accession number whenever possible.  Usually this is an integer, but it need not be.
+2. _parent taxon identifier_ or the empty string if there is no parent (i.e., it's a root).
+3. _name_ - arbitrary text for the taxon name; not necessarily unique within the file.
+4. _rank_, e.g. species, family, class.  Should be all lower case.  If no rank is assigned, or the rank is unknown, put "no rank".
 
 Example (from NCBI):
 
