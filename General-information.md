@@ -30,7 +30,7 @@ Columns:
 1. Rank ("genus" etc.)
 1. Sources - this takes the form  tag:id,tag:id  where tag is a short string identifying the source taxonomy (currently just "ncbi" or "gbif") and id is the numeric accession number within that taxonomy.  Examples: ncbi:8404,gbif:2427185  ncbi:1235509
 1. Unique name - if the name is a homonym, then the name qualified with its rank and the name of its parent taxon, e.g. "Roperia (genus in family Hemidiscaceae)"
-1. Flags - see https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/opentree/taxonomy/OTTFlag.java
+1. Flags - see https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java
 
 
 ### Synonyms
