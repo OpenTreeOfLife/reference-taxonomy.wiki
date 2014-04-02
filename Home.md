@@ -5,3 +5,4 @@ Welcome to the reference-taxonomy wiki!
 * [[Interim taxonomy file format]]
 * [[Interim taxonomy patch feature]]
 * [Taxonomy scripting feature](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/doc/scripting.md)
+* [[Thoughts on 'third generation' community taxonomy editing system]]
