@@ -17,7 +17,7 @@ All files  use the UTF-8 character encoding.  Native taxonomy files often use so
 
 ### File `taxonomy.tsv`
 
-Four required columns, each column followed by tab - vertical bar - tab (even for the last column, which is unlike NCBI).
+Four required columns, each column followed by tab - vertical bar - tab (even for the last column, which is unlike NCBI).  The taxonomy build tool 'smasher' doesn't require the vertical bars; they are optional although they should be either all present or all absent.  But some other consumers of these files may still require the vertical bars.
 
 A header row of column names is recommended, but not required (for `Smasher`). If provided, it looks like:
 
