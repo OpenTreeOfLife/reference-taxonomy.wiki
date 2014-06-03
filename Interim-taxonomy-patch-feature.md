@@ -52,8 +52,8 @@ The columns of a patch file are as follows
 * name1  - the name of a taxon (call it taxon1)
 * rank	 - rank to be associated with taxon1
 * name2	 - the name of another taxon (call it taxon2)
-* context - the name of a taxon that is an ancestor of taxon1 and taxon2 (for homonym disambiguation) - typically this can be at the kingdom level since names are usually unique within any particular code (not always though)
-* sourceInfo - abbreviated information about the source of this taxon, [see below](#sourceInfo)
+* context - the name of a taxon already in OTT that is an ancestor of taxon1 and taxon2 (for homonym disambiguation) - typically this can be at the kingdom level since names are usually unique within any particular code (not always though)
+* sourceInfo - information about the source of this taxon, [see below](#sourceInfo)
 
 If neither name1 nor name2 is a homonym (of some other name) then context can be 'life'. Otherwise context should be some non-homonym name with the property that the taxon it names has at most one descendant named name1 (or name2).
 
@@ -101,10 +101,10 @@ Its children are altered so that their parent becomes the parent of the deleted 
 This is used to provide source or provenance information for newly added taxa. If you are adding a new taxon, **under no circumstances should this field be left empty.**
 * The value should be either a [URI](https://tools.ietf.org/html/rfc3986) or a [CURIE](http://www.w3.org/TR/curie/).
 * This should be a reference to an accession in an established taxonomic database.
-* If no such reference is available, it should be a reference to a published description of the taxon in question.
-* If no such reference is available, it should be the DOI for the article reporting the study, assuming it explains the new name (and it should!).
+* If no such reference is available, it should be a URL that refers to a published description of the taxon in question.
+* If no such reference is available, it should be the DOI for the article reporting the study, assuming it explains the new name (and it should!), written in the form of a URL (http://dx.doi.org/10.something).
 * If there is no DOI for the article, use the best (most stable) possible URL for the article you can get ahold of.
-* If there is no provenance other than that it's your own unpublished opinion, put your ORCID.
+* If there is no provenance other than that it's your own unpublished opinion, put the URL for your ORCID.
 
 Examples
 * ncbi:1234  - the taxon comes from record 1234 of the NCBI taxonomy
