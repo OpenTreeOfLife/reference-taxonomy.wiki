@@ -75,7 +75,7 @@ Requirements on inputs to the opentree taxonomy synthesis step
 
 * Source of our requirements = ingest (matching tree tips) and query (searching for parts of synthetic tree)
 * We (opentree) can do a limited amount of programmatic synthesis/stitching (no manual steps) but...
-* Minimize number of input taxonomies that feed into opentree taxonomy synthesis process... we want someone to be responsible for being comprehensive
+* Minimize number of input taxonomies that feed into opentree taxonomy synthesis process... we want someone else to be responsible for being comprehensive
 * Combined set of input taxonomies should be comprehensive
 * NCBI at .4M is not comprehensive enough
 * Should pass our informal spot checks
