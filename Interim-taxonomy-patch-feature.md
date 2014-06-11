@@ -34,11 +34,14 @@ Names of patch files should end in '.tsv' (for tab-separated values).
 
 1. If you don't already have one, create a GitHub account: use the green _Sign up_ button on the top right. There are more [instructions](https://help.github.com/articles/signing-up-for-a-new-github-account) if you need them). You will also need to ask Rick, Karen, Mark or Stephen to add you to the OpenTreeOfLife organization in order to edit files - just send us your github username. 
 1. Log into GitHub. 
-1. Click on one of the files in the [list of patch files](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/feed/ott/edits). Use [ott_edits.txt](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/feed/ott/edits/ott_edits.tsv) unless your changes fit into one of the other categories. If you want to create a new file, you will have to look at the instructions for working locally.
+1. Click on one of the files in the [list of patch files](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/feed/ott/edits). Use [ott_edits.txt](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/feed/ott/edits/ott_edits.tsv) unless your changes fit into one of the other categories. If you want to create a new file, you will have to look at the instructions for working locally.  (NOTE: there is now a '+' in the github user interface for creating new files.)  (NOTE: local editing is much better because then you can create a branch and submit a pull request. (If you're not a project member this will happen automatically.))
 1. Click the **Edit** button near the top of the file. If it is greyed out, you probably aren't logged in. 
 1. Add a new line to the file for every change that you want to make. Each line contains six columns,  separated by tabs (not spaces!). The [format](#patch_file_format) section describes what should go in each column. 
 1. Add one or more comments lines (lines that start with #) to document why you are making the change. 
 1. Click the green **Commit changes** button at the bottom to save your changes. You can add an optional message describing the change (and it is a good idea to do so!). 
+
+If you create a new file make sure that the name ends in .tsv, and consists of only letters, digits, hyphen (-), underscore (_), or dot (.).
+
 
 <a name="patch_file_format"/>
 ## Format of the patch file
