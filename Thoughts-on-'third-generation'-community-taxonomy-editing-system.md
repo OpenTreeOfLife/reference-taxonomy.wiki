@@ -16,4 +16,4 @@ Features that I would like to see:
 
 I envision that the front end would not itself execute directives on the reference taxonomy directly, but that the output of the graphical front end would be a set of directives that can go through quality control and staging before being deployed in the reference taxonomy.  (Cody and I talked about this kind of tool back in August 2013.)
 
-Although this project is very different from Nico Franz's work ([e.g.](http://precedings.nature.com/documents/4593/version/1)), and much less rigorous, I take his method and philosophy to be inspirational.
+Although this project is very different from Nico Franz's work ([e.g.](http://precedings.nature.com/documents/4593/version/1)), I take his method and philosophy to be inspirational.
