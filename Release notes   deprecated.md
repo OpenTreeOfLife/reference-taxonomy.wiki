@@ -1,12 +1,12 @@
 This page is deprecated.
 
-## [Version 2.8 release notes](http://files.opentreeoflife.org/ott/)
+## [Version 2.8 release notes](http://files.opentreeoflife.org/ott/) 11 June 2014
 
-## [Version 2.6 release notes](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc/readme.txt)
+## [Version 2.6 release notes](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc/readme.txt) 11 April 2014
 
 ## Version 2.4 release notes
 
-Not yet released.  Will feature Index Fungorum, the Hibbett 2007 Updated fungal taxonomy, extinct flags from IRMNG, and many small algorithmic improvements.
+Features Index Fungorum, the Hibbett 2007 Updated fungal taxonomy, extinct flags from IRMNG, and many small algorithmic improvements.
 
 ## Version 2.3 release notes
 
@@ -47,4 +47,4 @@ New features / changes since version 1.0:
 * The build process is repeatable with identifier semantics preserved across updates to the sources
 * A full mapping from "preottol" is provided
 
-OTT 2.0 is provided as a suite of files gathered into a compressed tarball; see http://dev.opentreeoflife.org/ott2.0/
+OTT 2.0 is provided as a suite of files gathered into a compressed tarball; see http://files.opentreeoflife.org/ott/
