@@ -26,3 +26,5 @@ As of ott 2.8, the possible values in that field are:
  * viral
 
 Currently our only documentation of the meaning of these is the source code: https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java
+
+These are related to the behavior of the [match_names](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs#match_names) via it `include_dubious` option. MORE DOCS needed!
