@@ -27,7 +27,7 @@ Columns:
 1. OTT identifier - these have been kept stable relative to OTToL 1.0
 1. OTT identifier for the parent of this taxon, or empty if none
 1. Name (e.g. "Rana palustris")
-1. Rank ("genus" etc.)
+1. Rank ("genus" etc.) **Note:** OTT is a merger of multiple taxonomies. The ranks can provide about whether taxa in input taxonomies correspond, but the output rank column is not reliable.
 1. Sources - this takes the form  tag:id,tag:id  where tag is a short string identifying the source taxonomy (currently just "ncbi" or "gbif") and id is the numeric accession number within that taxonomy.  Examples: ncbi:8404,gbif:2427185  ncbi:1235509
 1. Unique name - if the name is a homonym, then the name qualified with its rank and the name of its parent taxon, e.g. "Roperia (genus in family Hemidiscaceae)"
 1. Flags - see https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java
