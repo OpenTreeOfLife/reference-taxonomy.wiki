@@ -2,6 +2,10 @@ This page describes the taxonomy used by the Open Tree of Life project.
 
 The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/), Index Fungorum, IRMNG, and a few others. There is a list of requirements for potential new inputs into OTT, see below.
 
+## Release notes
+
+Release notes reside in the repository, [here](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc).
+
 ## Gotchas
 This taxonomy is not authoritative by any stretch of the imagination. It is a product of expedience meant to fill the particular immediate needs of Open Tree of Life, nothing else.
 
