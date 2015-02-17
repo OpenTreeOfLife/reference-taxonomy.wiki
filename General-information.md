@@ -4,7 +4,7 @@ The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxo
 
 ## Release notes
 
-Release notes reside in the repository, [here](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc).
+Release notes, with download locations, reside in the repository, [here](https://github.com/OpenTreeOfLife/reference-taxonomy/tree/master/doc).
 
 ## Gotchas
 This taxonomy is not authoritative by any stretch of the imagination. It is a product of expedience meant to fill the particular immediate needs of Open Tree of Life, nothing else.
