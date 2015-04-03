@@ -90,7 +90,7 @@ We have:
 
 > Q-labels(n1) subsetof Q-labels(m1) subsetof Q-labels(n2)
 
-where 'subsetof' means subset of equal.
+where 'subsetof' includes equality as a possibility.
 
 Clearly, if n1 = n2, then all three Q-label sets are the same.  The converse is also true, because distinct clean nodes in the same tree have distinct Q-label sets.
 
@@ -102,7 +102,7 @@ This gives us all merge-compatibility relationships between clean
 nodes.  There are additional relationships involving their not-clean
 ancestors (if any).  Let A = the set {n1 and its not-clean ancestors going up to be not including the next clean ancestor},
 and B = similarly for n2.  Then every member
-of A is merge-compatible with every member of B.
+of A is merge-compatible with every member of B, since they all have the same set of Q-labels.
 
 The complexity is better than the bit-set approach, but still not great.  However, there is an
 optimization due to the fact that we are finding all merge-compatible pairs at once. This is to memoize the nca calculations,
