@@ -117,6 +117,6 @@ To compute nca(Q-labels(n), t) quickly, first compute
 
 > a1, ... ak = nca(Q-labels(n1), t), ... nca(Q-labels(nk), t)
 
-These determinations would be memoized at nodes n1, ... nk.  Then compute the nearest common ancestor of nodes a1, ... ak.  Follow the ancestor chains of a1, ... ak until we get to nodes b1, ... bk that are all the same distance from the root.  (This is fast if the distance is memoized.)  Then ascend from b1, ... bk in lockstep until the nearest node from which they all descend is found.  (For simplicity this can be done pairwise.)
+These determinations would be memoized at nodes n1, ... nk.  Then compute the nearest common ancestor of nodes a1, ... ak.  Follow the ancestor chains of a1, ... ak until we get to nodes b1, ... bk that are all as close to the root as the closest of the a's.  (This is fast if the distance is memoized.)  Then ascend from b1, ... bk in lockstep until the nearest node from which they all descend is found.  (For simplicity this can be done pairwise.)
 
 With these memoizations, the procedure looks close to linear to me.
