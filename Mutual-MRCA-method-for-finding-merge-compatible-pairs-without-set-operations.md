@@ -104,6 +104,10 @@ ancestors (if any).  Let A = the set {n1 and its not-clean ancestors going up to
 and B = similarly for n2.  Then every member
 of A is merge-compatible with every member of B, since they all have the same set of Q-labels.
 
+Finally, to find all merge-compatibility relationships between trees t1 and t2, iterate over the nodes of t1 in preorder.  For each node n1 in t2 with non-empty Q-labels(n1), find m1 and n2 as above, memoizing the nca's for both trees as appropriate. If n1 = n2, then n1 and m1 are merge compatible.  There are also merge-compatibility relationships between n1 and not-clean ancestors of m2, as above.  (n1 may be not-clean, i.e. n2 might be a descendant of n1 rather than an ancestor, so that case requires recognition and special treatment.)
+
+Note that t2 does not need to be traversed.
+
 The complexity is better than the bit-set approach, but still not great.  However, there is an
 optimization due to the fact that we are finding all merge-compatible pairs at once. This is to memoize the nca calculations,
 e.g. associate n2 with n1 and m1 with n2.  This is very helpful
@@ -120,3 +124,9 @@ To compute nca(Q-labels(n), t) quickly, first compute
 These determinations would be memoized at nodes n1, ... nk.  Then compute the nearest common ancestor of nodes a1, ... ak.  Follow the ancestor chains of a1, ... ak until we get to nodes b1, ... bk that are all as close to the root as the closest of the a's.  (This is fast if the distance is memoized.)  Then ascend from b1, ... bk in lockstep until the nearest node from which they all descend is found.  (For simplicity this can be done pairwise.)
 
 With these memoizations, the procedure looks close to linear to me.
+
+== Containment ==
+
+What if n1 and n2 are clean but distinct? Obviously n2 is an ancestor of n1.  We know that m1 is not merge-compatible with any node in t2. But in this case we also know that Q-labels(n1) is a *proper* subset of Q-labels(m1).  This is because if (to the contrary) we had Q-labels(n1) = Q-labels(m1) = S, we would have n2 = nca(Q-labels(m1), t1) = nca(S, t1) = n1, because a given Q-labels set determines the nca uniquely.
+
+This is the 'nestedchildof' relationship from the synthesis document: n1 is not compatible with m1, but it provides an alternate way that the taxon m1 might be carved up (alternate to the descendant structure of m1 in t2).
