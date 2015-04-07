@@ -62,7 +62,7 @@ Define: nca(L, t) = nearest common ancestor of those nodes in t that have
 Q-labels in L
 
 Define: n is 'clean' if n = nca(L, t) for some L a subset of Q, and
-for some tree t.
+for some tree t.  Equivalently, n is 'clean' if it has no child that has the same Q-labels set as n.
 
 Suppose n1 is a clean node in tree t1.
 Let
@@ -125,8 +125,16 @@ These determinations would be memoized at nodes n1, ... nk.  Then compute the ne
 
 With these memoizations, the procedure looks close to linear to me.
 
-== Containment ==
+## Containment
 
 What if n1 and n2 are clean but distinct? Obviously n2 is an ancestor of n1.  We know that m1 is not merge-compatible with any node in t2. But in this case we also know that Q-labels(n1) is a *proper* subset of Q-labels(m1).  This is because if (to the contrary) we had Q-labels(n1) = Q-labels(m1) = S, we would have n2 = nca(Q-labels(m1), t1) = nca(S, t1) = n1, because a given Q-labels set determines the nca uniquely.
 
 This is the 'nestedchildof' relationship from the synthesis document: n1 is not compatible with m1, but it provides an alternate way that the taxon m1 might be carved up (alternate to the descendant structure of m1 in t2).
+
+There is an important distinction to be made when n is a polytomy in t1.  It might be for a node m in t2 that maps to n (i.e. n = nca(Q-labels(m), t1), it is possible that m can 'group together' some of the children of n, suggesting a new clade that is compatible with the tree t1 and that helps us resolve the polytomy.  On the flip side if for given m there is no such n, then it may be useful to know that m is incompatible with t1.  How do we distinguish such nodes?
+
+Let m1, m2, ... be the nearest descendants of m that map to merge-compatible nodes n1, n2, ... in t1 (i.e. that do not map to n).  If n1, n2, ... are all children of n, then the condition is met, otherwise it's not.
+
+TBD: prove this claim and think about the time complexity of this check.
+
+(This is similar to the method used by smasher.  There is a difficulty with it, in that it is impossible to say whether children of n that have no Q-labels should be placed in this new clade hypothesis or not.  To be principled, one might want to apply this test only when there are no such 'extra' nodes, but of course you lose a lot of taxa this way in a priority merge.)
