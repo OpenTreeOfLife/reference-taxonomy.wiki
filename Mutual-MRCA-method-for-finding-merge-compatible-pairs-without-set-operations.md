@@ -131,10 +131,10 @@ What if n1 and n2 are clean but distinct? Obviously n2 is an ancestor of n1.  We
 
 This is the 'nestedchildof' relationship from the synthesis document: n1 is not compatible with m1, but it provides an alternate way that the taxon m1 might be carved up (alternate to the descendant structure of m1 in t2).
 
-There is an important distinction to be made when n is a polytomy in t1.  It might be that for a node m in t2 that maps to n (i.e. n = nca(Q-labels(m), t1)), it is possible that m can 'group together' some of the children of n, suggesting a new clade that is compatible with the tree t1 and that helps us resolve the polytomy.  On the flip side if for given m there is no such n, then it may be useful to know that m is incompatible with t1.  How do we distinguish such nodes?
+There is an important distinction to be made when n is a polytomy in t1.  It might be that for a node m in t2 that maps to n (i.e. n = nca(Q-labels(m), t1)), m can 'group together' some of the children of n, suggesting a new clade that is compatible with the tree t1 and that helps us resolve n's polytomy.  On the flip side if for given m there is no such n, then it may be useful to know that m is incompatible with t1 - there is no way for it to 'fit in'.  How do we distinguish such nodes?
 
 Let m1, m2, ... be the nearest descendants of m that map to merge-compatible nodes n1, n2, ... in t1 (i.e. that do not map to n).  If n1, n2, ... are all children of n, then the condition is met, otherwise it's not.  In fact the entire structure of t2 'in between' m and m1, m2, ... provides a collection of clade hypotheses compatible with the polytomy.
 
-TBD: prove this claim and think about the time complexity of this check.
+TBD: prove this claim, and think about processing details and the time complexity of this check.
 
-(This is similar to the method used by smasher.  There is a difficulty with it, in that it is impossible to say whether children of n that have no Q-labels should be placed in this new clade hypothesis or not.  To be principled, one might want to apply this test only when there are no such 'extra' nodes, but of course you lose a lot of taxa this way in a priority merge.)
+(This is similar to the method used by smasher.  There is a difficulty with it, in that it is impossible to say whether children of n that have no Q-labels should be placed within this new clade hypothesis or not.  To be principled, one might want to apply this test only when there are no such 'extra' children, but of course you would lose a lot of taxa in t2 this way in a merge where t1 has priority.)
