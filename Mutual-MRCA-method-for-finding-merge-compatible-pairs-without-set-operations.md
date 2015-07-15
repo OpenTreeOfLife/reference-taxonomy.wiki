@@ -1,6 +1,6 @@
 The following idea arose from thinking about how smasher might be improved, but it's possible they might have application elsewhere.
 
-Assume that the node sets of trees are disjoint between trees, that
+Assume that the node sets of trees are disjoint between trees (speaking of them as data structures, not as what they mean), that
 all tips have labels, and that different tips in the same tree have different labels.
 
 Recall the definitions we've been kicking around:
