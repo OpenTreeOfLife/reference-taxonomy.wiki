@@ -14,21 +14,21 @@ As of ott 2.8, the possible values in that field are:
  * hybrid - taxon name has vocabulary or form indicating that it is a hybrid
  * incertae\_sedis - in source taxonomy, was a member of an "incertae sedis" container
  * incertae\_sedis\_inherited - descends from a node flagged "incertae\_sedis"
- * inconsistent (OTT 2.9)
+ * inconsistent (OTT 2.9) - a placeholder or "tombstone" for a taxon that has been removed due to its being inconsistent with higher priority taxa (judged to be not a clade).  Does not have children, and can generally be ignored
  * infraspecific - descends from a node with rank "species"
  * major\_rank\_conflict - e.g. a family that has a sibling that's an order; equivalent to "incertae_sedis"
  * major\_rank\_conflict\_direct - former name for "major\_rank\_conflict"
  * major\_rank_conflict_inherited
- * merged (OTT 2.9)
+ * merged (OTT 2.9) - similar to "inconsistent"
  * not\_otu
- * sibling_higher
- * sibling_lower
- * tattered
- * tattered_inherited
+ * sibling_higher - e.g. subfamily with a sibling that's a family (similar to major\_rank\_conflict but not judged serious enough to warrant being "hidden")
+ * sibling_lower (deprecated as of OTT 2.9)
+ * tattered (deprecated as of OTT 2.9)
+ * tattered_inherited (deprecated as of OTT 2.9)
  * unclassified
  * unclassified\_inherited
  * viral
 
-Currently our only documentation of the meaning of these is the source code: https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java
+Currently our only documentation of the meaning of these, other than the above, is the taxomachine source code: https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java  and the smasher source code.
 
-These are related to the behavior of the [match_names](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs#match_names) via it `include_dubious` option. MORE DOCS needed!
+These flags are related to the behavior of the [match_names](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs#match_names) via it `include\_dubious` option. MORE DOCS needed!
