@@ -28,6 +28,7 @@ The possible values in that field are:
  * unclassified - the name suggests that it is not a taxon, e.g. "unclassified", "uncultured", "mycorrhizal samples", "endophytic"
  * unclassified\_inherited - descends from a node flagged "unclassified"
  * unplaced (new in OTT 2.9) - similar to incertae\_sedis.  The taxon had been a child of an inconsistent taxon, but has now been moved to be a child of the mrca of the children of the inconsistent taxon
+ * unplaced\_inherited - descends from a node flagged "unplaced"
  * viral - the taxon name suggests that it has something to do with viruses.  Also, any node descended from such a node.
  * was\_container - similar to "inconsistent" - this used to be a container pseudo-taxon (incertae sedis, unclassified, etc.) but its children have all been flagged incertae\_sedis (etc.) and moved to the node's parent
 
