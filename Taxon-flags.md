@@ -20,12 +20,12 @@ The possible values in that field are:
  * major\_rank\_conflict\_direct - former name for "major\_rank\_conflict"
  * major\_rank_conflict_inherited - descends from a node flagged "major\_rank\_conflict"
  * merged (OTT 2.9) - similar to "inconsistent"
- * not\_otu - the name suggests that this is not a taxon, e.g. "unidentified", "artificial", "tranposons", "unknown".  Also, any node descended from such a node.
+ * not\_otu - the name suggests that this is not a taxon.  Keywords interpreted this way include "unidentified", "unknown", "metagenome", "other sequences", "artificial", "libraries", "tranposons".  Also, any node descended from such a node.
  * sibling_higher - has a sibling with a higher rank, e.g. subfamily with a sibling that's a family (similar to major\_rank\_conflict, but maybe not serious enough to warrant being "hidden")
  * sibling_lower (deprecated as of OTT 2.9)
  * tattered (deprecated as of OTT 2.9)
  * tattered_inherited (deprecated as of OTT 2.9)
- * unclassified - the name suggests that it is not a taxon, e.g. "unclassified", "uncultured", "mycorrhizal samples", "endophytic"
+ * unclassified - this is NCBI's way of saying incertae sedis
  * unclassified\_inherited - descends from a node flagged "unclassified"
  * unplaced (new in OTT 2.9) - similar to incertae\_sedis.  The taxon had been a child of an inconsistent taxon, but has now been moved to be a child of the mrca of the children of the inconsistent taxon
  * unplaced\_inherited - descends from a node flagged "unplaced"
