@@ -19,7 +19,7 @@ The possible values in that field are:
  * Other flags
      * barren - there are only higher taxa at and below this node, no species
      * edited - the taxon has been subject to an ad hoc edit ("patch")
-     * environmental - name contains the word "environmental"
+     * environmental - child of an NCBI node whose name contains the word "environmental"
      * environmental_inherited - descends from a node flagged "environmental"
      * extinct (new in OTT 2.9, replaces extinct\_direct) - node is annotated as extinct (usually but not always by IRMNG)
      * extinct\_direct - superseded by "extinct"
@@ -29,10 +29,10 @@ The possible values in that field are:
      * hidden_inherited - descends from node flagged "hidden"
      * hybrid - taxon name contains "hybrid" or "x" indicating that it is a hybrid.  Also, any node descended from such a node.
      * infraspecific - descends from a node with rank "species"
-     * not\_otu - the name suggests that this is not a taxon.  Keywords interpreted this way include "unidentified", "unknown", "metagenome", "other sequences", "artificial", "libraries", "tranposons".  Also "sp." when it is not followed by anything.  Also, any node descended from such a node.
+     * not\_otu - the name suggests that this is not a taxon.  Keywords interpreted this way include "unidentified", "unknown", "metagenome", "other sequences", "artificial", "libraries", "tranposons".  Also "sp." when at the end of a name.  Also, any node descended from such a node.
      * sibling_lower (deprecated as of OTT 2.9)
      * viral - the taxon name suggests that it has something to do with viruses.  Also, any node descended from such a node.
-     * was\_container - similar to "inconsistent" - this used to be a container pseudo-taxon (incertae sedis, unclassified, etc.) but its children have all been flagged incertae\_sedis (etc.) and moved to the node's parent
+     * was\_container - this used to be a container pseudo-taxon (incertae sedis, unclassified, environmental samples, etc.) but its children have all been flagged and moved to the node's parent
 
 For more detail see the [taxomachine source code](https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java) and the [smasher source code](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/org/opentreeoflife/smasher/Taxonomy.java).
 
