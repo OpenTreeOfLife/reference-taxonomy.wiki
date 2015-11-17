@@ -64,6 +64,36 @@ Example from NCBI:
 
         89373	|	Flexibacteraceae	|	synonym	|	|	
 
+### Forwarding pointers
+
+When two records are combined into one, as when a newly learned synonymy reveals that two names name the same taxon, one of the records' ids is kept and the other one is retired.  The file forwards.tsv lists all such retired ids and tells the records they were merged with.
+
+The file format is a simple tab-separated file with two columns and a header row, e.g.
+
+    id	replacement
+    5533177	886365
+    5533176	135041
+    5533174	195815
+    3878986	385523
+    5533172	135041
+    5533171	898152
+    5533170	5533295
+    2983263	2983269
+    4967339	2915806
+
+### Version
+
+File version.txt contains just the OTT version number e.g. "2.9draft12"
+
+### Reports
+
+Taxonomies that are the output of smasher also contain a number of files to assist research into decisions made by smasher.
+
+* conflicts.tsv - gives details on conflicts between source taxonomies.
+* log.tsv - traces how node mappings were chosen, for a selected subset of nodes (the entire trace for all nodes would be way too big).
+* deprecated.tsv - lists ids that were retired in this version (but only for ids that occur as OTUs in phylesystem).  Also lists ids that were not suppressed before, but are suppressed now.
+* a few others
+
 ### Metadata
 
 Overall metadata for the taxonomy is placed in a separate file.  The metadata format is currently under development. `Smasher` generates this in JSON format as `about.json`, but this file is currently not used programmatically, and is in the process of being overhauled. When generating a taxonomy according to this format in external tools, for now it is best to simply write a markdown or plain text file called `about.md` (in the same directory as `taxonomy.tsv` and `synonyms.tsv`).
