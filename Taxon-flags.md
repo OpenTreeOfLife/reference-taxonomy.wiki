@@ -43,4 +43,18 @@ processing.  For taxomachine, the flags affect which names are offered
 via the TNRS.  For synthesis, the flags determine whether a node is to
 be included in the tree.
 
-These flags are related to the behavior of the [match_names](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs#match_names) via it `include\_dubious` option. MORE DOCS needed!
+## Flags leading to taxa being unavailable for TNRS
+
+Taxon flags influence the behavior of the [taxonomic name resolution services](https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs#match_names).  If a taxon has any of the following flags, it is suppressed for TNRS purposes (i.e. not offered in TNRS results):
+
+    * not_otu
+    * environmental
+    * environmental_inherited
+    * viral
+    * hidden
+    * hidden_inherited
+    * was_container
+
+## Flags leading to taxa being suppressed from the synthetic tree
+
+WRITE ME
