@@ -20,3 +20,5 @@ I'm not going to consider the identity of tips (species) here, so all the exampl
 It is certainly possible to have versioned taxa - groups that are not exactly the same, but that relate to one another to the extent that we would at least want to _suggest_ that an annotation be transferred from one to the other, even if we wouldn't want to stick our neck out and automatically do the transfer.  Even so it feels like versioning might be unnecessary some of the time, as for obvious monotonicities such as the Pheidole case, and obvious corrections such as Bullacta.  If it is vanishingly likely that someone would ever write a non-transferring annotation, maybe there is no point in versioning in that case.
 
 An experiment: implement versioned taxa, map OTT ids to them, find out which / how many OTT ids correspond to multiple versions; of those, find out which ones are used as OTUs in the phylesystem.
+
+I have thoughts on what to do, but I think they belong on a different page.
