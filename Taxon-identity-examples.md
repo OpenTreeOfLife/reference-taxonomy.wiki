@@ -1,0 +1,10 @@
+Suppose we have two similar trees (perhaps successive versions of OTT), each with its own set of nodes.  Properties of nodes are things like child nodes, parent node, ancestor nodes, descendant nodes, terminal nodes, taxonomy split, name, rank, and so on.
+
+A taxon is some sort of abstraction over nodes such that a node in taxonomy A can be considered equivalent to a node in taxonomy B for purposes of biological annotation. Suppose N1 and N2 are nodes in T1 and T2,  representing taxa A1 and A2.  The general (and vague) rule for taxon identity is: A1 and A2 are identical if a biological claim (annotation) made in terms of N1 is still true if N1 is replaced by N2, and vice versa.  If this is the case, N1 and N2 represent the same (identical) taxon.
+
+What follows is a set of cases where decisions about taxon identity matter.  Taxon identity is a tradeoff.  If there is no cross-tree identity, a node in A is always considered to represent a taxon that is not represented in B, then annotations are never transferred from A to B, and we potentially lose information of scientific value.  On the other hand, we never know what information an annotator is assuming when they make an annotation.  We may not have a chance to set expectations on a taxon identifier, and annotators will often ignore any advice we give, and take the name itself to have specific meaning.  The identity of biological claims is locked up in biologists' heads.  Meaning then becomes an empirical question about biologists.
+
+I'm not going to consider the identity of tips (species), so all the examples are about higher taxa.
+
+* Pheidole: this is a huge genus and it is being added to all the time. Presumably the taxon is defined by an apomorphy, but the apomorphy and the character data needed to use it are not available to the present project. So when a new Pheidole species comes along, we would like to "add" it to the taxon, and have node identity between the smaller Pheidole in T1 and the larger one in T2, even though they have different members.  There is a real-life taxon out there, with many undiscovered species, and T1 and T2 just have samples of it.
+* x
