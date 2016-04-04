@@ -48,10 +48,10 @@ For more examples, we have twenty or so instructions from Open Tree curators say
 
 ## Deep motion
 
-Sometimes a species or group could appear to "move" from inside a child of some node R to inside another child of R.  Sometimes we would like to discard annotations on the two children, but perhaps the children have "enough identity" - based on apomorphy, or common ancestry - to survive the departure and arrival of the group.  
+Sometimes a species or group could appear to "move" from inside a child of some node R to inside another child of R.  Sometimes we would like to discard annotations on the two children, but perhaps the children of R have "enough identity" - think apomorphy, or phylocode-like definitions - to "survive" the departure and arrival of the group.
 
-* Hyacinthoides hispanica in Liliopsida moving from ? to ?
-* Helminthora stricta in Nemaliales moving from ? to ?
+* Hyacinthoides hispanica in Liliopsida moving from [Liliales](http://www.gbif.org/species/6101907) to [Asparagales](http://www.gbif.org/species/5304257) (single species moving order to order)
+* Helminthora stricta in Nemaliales moving from Helminthocladiaceae to Liagoraceae (from one family to adjacent family)
 
 ## Discussion
 
