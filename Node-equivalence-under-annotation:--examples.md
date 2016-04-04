@@ -32,7 +32,7 @@ Another common case is renaming.  This can look like a deletion followed by an a
 
 Cicindellidae and Carabidae: Earlier taxonomies have these as siblings, while more modern taxonomies rename Cicindellidae to Cicindellinae and put it as a subfamily of Carabidae.  Again, is Carabidae without Cicindellidae "different" from Carabidae with Cicindellidae from the point of view of annotations?  This case is different from the Isoptera case, because Cicindellidae becomes a child of Carabidae, as opposed to being deeply embedded in it.  That means that the topologies are consistent in the sense that you could have a taxonomy with sisters Cic. and Carabidae-without-Cic. and parent Carabidae-with-Cic. - i.e. both versions of Carabidae could be monophyletic according to a single tree.  Yet it's still possible that most or all annotations attached to a 'Carabidae' node might be true of either Carabidae.
 
-Certainly annotations on the _parent_ of Carabidae and Cicindalli(n/d)ae should unaffected by what is mere rearrangement of its descendants.
+Certainly annotations on the _parent_ of Carabidae should unaffected by what is mere rearrangement of its descendants.
 
 Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be two Semionotiformes, one that contains Lepisosteiformes and one that doesn't.  In this case we have an annotation that's true of one, but because the two versions were mistakenly considered the same, the annotation incorrectly got applied to the other (#66).
 
