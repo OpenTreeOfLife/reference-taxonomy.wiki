@@ -20,9 +20,17 @@ Homonyms also create potential for errors that ought to be correctable without d
 
 Pheidole is a huge genus and species are added to all the time. Presumably the name is associated (in the literature, or in biologists' minds) with an apomorphy; however, the apomorphy and the character data needed to make use of it are not available to the engine. Suppose we have a tree T with a node labeled Pheidole but none for new species Pheidole x.  We make a new tree T' similar to T, but with a node for Pheidole x descended from its Pheidole node.  It is desirable to judge the Pheidole node in T equivalent to the one in T', even though the two Pheidole nodes have different descendant sets.  This is because any biological annotation of the one node will apply equally (i.e. be interpreted the same way) to the other node.  *Important:* a new species can "become" a member of Pheidole even if it is the sister to all other Pheidole; this is because it's highly desirable to define 'Pheidole' (as a node label) to be defined by apomorphy, not by appeal to the details of T or T'.
 
+"Splitting" an existing species is similar.
+
+## Deletion
+
+A node is often "deleted" or "merged" because it corresponds to an invalid name or because its description is so poor that the name cannot be used for alpha taxonomy.  "Lumping" is similar.  These processes are the reverse of the monotonic growth case.
+
+Another common case is renaming.  This can look like a deletion followed by an addition and, again, shouldn't be enough reason to invalidate existing annotations.
+
 ## Sister becomes descendant
 
-Isoptera and Blattodea: Classical taxonomies usually put these as sibling orders, but phylogenetic progress shows that Isoptera is actually buried deep in Blattodea.  That is, T1 has the species of Isoptera not in Blattodea, while T2 has the species of Isoptera in Blattodea.  The trees seem to make contradictory biological claims, such as whether particular termite species belong to Blattodea.  If T1 is "current" and I make an annotation about Blattodea, which gets attached to Blattodea in T1, should that annotation transfer to Blattodea in T2?  Common practice is that we say we were talking about cockroaches in both T1 and T2, so annotations transfer, but that we were "wrong" about the their details in T1.
+Isoptera and Blattodea: Classical taxonomies usually put these as sibling orders, but phylogenetic progress shows that Isoptera is actually buried deep in Blattodea.  That is, T1 has the species of Isoptera not in Blattodea, while T2 has the species of Isoptera in Blattodea.  The trees seem to make contradictory biological claims, such as whether particular termite species belong to Blattodea.  If T1 is "current" and I make an annotation about Blattodea, which gets attached to Blattodea in T1, should that annotation transfer to Blattodea in T2?  Common practice is that we say we were talking about cockroaches in both T1 and T2, so annotations transfer, but that we were "wrong" about their details in T1.
 
 Eukaryota and Archaea: similar to the Isoptera case.  Is Archaea without Eukaryota different from Archaea with Eukaryota?  Or is there no such thing as Archaea without Eukaryota, because we were mistaken about the assignment of members to that group, and/or because it would be paraphyletic?  
 
@@ -37,6 +45,13 @@ Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be t
 Rozella, Microsporidia, Fungi - classifications differ as to whether Rozella and Microsporidia fall under Fungi.  But is this because of arguments over whether they satisfy some apomorphy, or is it because different authors want to use 'Fungi' to refer to different taxa?  There is no practical way to know at the scale we're talking.  Either changing the claimed membership of Fungi without changing its identity, or splitting the 'identity' of 'Fungi' so that there are 'Fungi with Microsporidia' and 'Fungi without Microsporidia', could have widespread ramifications, but again, there are many annotations that are insensitive to these distinctions.
 
 For more examples, we have twenty or so instructions from Open Tree curators saying "X belongs in Y" (as opposed to where it was when they looked at the tree), e.g. Quiscalus belongs in Icteridae, not Fringillidae.
+
+## Deep motion
+
+Sometimes a species or group could appear to "move" from inside a child of some node R to inside another child of R.  Sometimes we would like to discard annotations on the two children, but perhaps the children have "enough identity" - based on apomorphy, or common ancestry - to survive the departure and arrival of the group.  
+
+* Hyacinthoides hispanica in Liliopsida moving from ? to ?
+* Helminthora stricta in Nemaliales moving from ? to ?
 
 ## Discussion
 
