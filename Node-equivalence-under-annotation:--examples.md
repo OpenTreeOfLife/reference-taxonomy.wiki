@@ -24,9 +24,9 @@ Pheidole is a huge genus and species are added to all the time. Presumably the n
 
 ## Simple deletion
 
-A node is often "deleted" or "merged" with another because it corresponds to an invalid name or because its description is so poor that the name cannot be used for alpha taxonomy.  "Lumping" is similar.  These processes are the reverse of the monotonic growth case.
+A node is often deleted because it corresponds to an invalid name or because the associated description is so poor that the name cannot be used for alpha taxonomy.  Merging or "lumping" for biological or clerical reasons is similar.  These processes are the reverse of the monotonic growth case.
 
-Another common case is renaming.  This can look like a deletion followed by an addition and, again, shouldn't be enough reason to invalidate existing annotations.
+Another common case is renaming.  This can appear to the engine like a deletion followed by an addition and, again, shouldn't be enough reason to invalidate existing annotations.
 
 ## Sister becomes child
 
