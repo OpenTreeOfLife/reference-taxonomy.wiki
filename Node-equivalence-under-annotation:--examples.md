@@ -34,7 +34,7 @@ Cicindellidae and Carabidae: Earlier taxonomies have these as siblings, while mo
 
 Certainly annotations on the _parent_ of Carabidae should unaffected by what is mere rearrangement of its descendants.
 
-Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be two Semionotiformes, one that contains Lepisosteiformes and one that doesn't.  In this case we have an annotation that's true of one, but because the two versions were mistakenly considered the same, the annotation incorrectly got applied to the other ((issue)[https://github.com/OpenTreeOfLife/germinator/issues/66]).
+Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be two Semionotiformes, one that contains Lepisosteiformes and one that doesn't.  In this case we have an annotation that's true of one, but because the two versions were mistakenly considered the same, the annotation incorrectly got applied to the other ([issue](https://github.com/OpenTreeOfLife/germinator/issues/66)).
 
 Rozella, Microsporidia, Fungi - classifications differ as to whether Rozella and Microsporidia fall under Fungi.  But is this because of arguments over whether the organisms satisfy some apomorphy associated with the name Fungi, or is it because different authors want to use 'Fungi' in different ways?  There is no practical way for the engine to know this.  Either decision - changing the claimed membership of Fungi without changing its identity, or splitting the 'identity' of 'Fungi' so that there are 'Fungi with Microsporidia' and 'Fungi without Microsporidia' - could have widespread ramifications with respect to annotations, but on the other hand, there are many annotations that are insensitive to these distinctions.
 
