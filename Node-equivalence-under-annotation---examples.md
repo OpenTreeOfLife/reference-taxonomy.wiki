@@ -22,11 +22,21 @@ Pheidole is a huge genus and species are added to all the time. Presumably the n
 
 "Splitting" an existing species is similar.
 
-## Deletion
+## Simple deletion
 
-A node is often "deleted" or "merged" because it corresponds to an invalid name or because its description is so poor that the name cannot be used for alpha taxonomy.  "Lumping" is similar.  These processes are the reverse of the monotonic growth case.
+A node is often "deleted" or "merged" with another because it corresponds to an invalid name or because its description is so poor that the name cannot be used for alpha taxonomy.  "Lumping" is similar.  These processes are the reverse of the monotonic growth case.
 
 Another common case is renaming.  This can look like a deletion followed by an addition and, again, shouldn't be enough reason to invalidate existing annotations.
+
+## Sister becomes child
+
+Cicindellidae and Carabidae: Earlier taxonomies have these as siblings, while more modern taxonomies rename Cicindellidae to Cicindellinae and put it as a subfamily of Carabidae.  Again, is Carabidae without Cicindellidae "different" from Carabidae with Cicindellidae from the point of view of annotations?  This case is different from the Isoptera case, because Cicindellidae becomes a child of Carabidae, as opposed to being deeply embedded in it.  That means that the topologies are consistent in the sense that you could have a taxonomy with sisters Cic. and Carabidae-without-Cic. and parent Carabidae-with-Cic. - i.e. both versions of Carabidae could be monophyletic according to a single tree.  Yet it's still possible that most or all annotations attached to a 'Carabidae' node might be true of either Carabidae.
+
+Certainly annotations on the _parent_ of Carabidae and Cicindalli(n/d)ae should unaffected by what is mere rearrangement of its descendants.
+
+Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be two Semionotiformes, one that contains Lepisosteiformes and one that doesn't.  In this case we have an annotation that's true of one, but because the two versions were mistakenly considered the same, the annotation incorrectly got applied to the other (#66).
+
+Rozella, Microsporidia, Fungi - classifications differ as to whether Rozella and Microsporidia fall under Fungi.  But is this because of arguments over whether the organisms satisfy some apomorphy associated with the name Fungi, or is it because different authors want to use 'Fungi' in different ways?  There is no practical way for the engine to know this.  Either decision - changing the claimed membership of Fungi without changing its identity, or splitting the 'identity' of 'Fungi' so that there are 'Fungi with Microsporidia' and 'Fungi without Microsporidia' - could have widespread ramifications with respect to annotations, but on the other hand, there are many annotations that are insensitive to these distinctions.
 
 ## Sister becomes descendant
 
@@ -36,22 +46,14 @@ Eukaryota and Archaea: similar to the Isoptera case.  Is Archaea without Eukaryo
 
 Another example is Aves and Saurischia.
 
-## Sister becomes child
-
-Cicindellidae and Carabidae: Earlier taxonomies have these as sibling taxa, while more modern taxonomies rename Cicindellidae to Cicindellinae and put it as a subfamily of Carabidae.  Again, is Carabidae without Cicindellidae "different" from Carabidae with Cicindellidae from the point of view of annotations?  This case is different from the Isoptera case, because Cicindellidae becomes a child of Carabidae, as opposed to being deeply embedded in it.  That means that the topologies are consistent in the sense that you could have a taxonomy with sisters Cic. and Carabidae-without-Cic. and parent Carabidae-with-Cic. - i.e. both versions of Carabidae could be monophyletic according to a single tree.  Yet it's still possible that most or all claims expressed in terms of 'Carabidae' might be true of either Carabidae.
-
-Semionotiformes and Lepisosteiformes - similar to Carabidae.  There seem to be two Semionotiformes, one that contains Lep. and one that doesn't.  In this case we have an annotation that's true of one, but because the two versions were mistakenly considered the same, the annotation incorrectly got applied to the other (#66).
-
-Rozella, Microsporidia, Fungi - classifications differ as to whether Rozella and Microsporidia fall under Fungi.  But is this because of arguments over whether they satisfy some apomorphy, or is it because different authors want to use 'Fungi' to refer to different taxa?  There is no practical way to know at the scale we're talking.  Either changing the claimed membership of Fungi without changing its identity, or splitting the 'identity' of 'Fungi' so that there are 'Fungi with Microsporidia' and 'Fungi without Microsporidia', could have widespread ramifications, but again, there are many annotations that are insensitive to these distinctions.
-
-For more examples, we have twenty or so instructions from Open Tree curators saying "X belongs in Y" (as opposed to where it was when they looked at the tree), e.g. Quiscalus belongs in Icteridae, not Fringillidae.
-
 ## Deep motion
 
 Sometimes a species or group could appear to "move" from inside a child of some node R to inside another child of R.  Sometimes we would like to discard annotations on the two children, but perhaps the children of R have "enough identity" - think apomorphy, or phylocode-like definitions - to "survive" the departure and arrival of the group.
 
 * Hyacinthoides hispanica in Liliopsida moving from [Liliales](http://www.gbif.org/species/6101907) to [Asparagales](http://www.gbif.org/species/5304257) (single species moving order to order)
 * Helminthora stricta in Nemaliales moving from Helminthocladiaceae to Liagoraceae (from one family to adjacent family)
+
+For more examples, we have twenty or so instructions from Open Tree curators saying "X belongs in Y" (as opposed to where it was when they looked at the tree), e.g. Quiscalus belongs in Icteridae, not Fringillidae.
 
 ## Discussion
 
