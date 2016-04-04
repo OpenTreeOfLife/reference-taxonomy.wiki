@@ -53,8 +53,12 @@ Sometimes a species or group could appear to "move" from inside a child of some 
 * Hyacinthoides hispanica in Liliopsida moving from [Liliales](http://www.gbif.org/species/6101907) to [Asparagales](http://www.gbif.org/species/5304257) (single species moving order to order)
 * Helminthora stricta in Nemaliales moving from Helminthocladiaceae to Liagoraceae (from one family to adjacent family)
 
+The risk is that all annotations on higher groupings would be lost if the loss (or gain) of the 'moving' species caused inequivalence those higher groupings.
+
 For more examples, we have twenty or so instructions from Open Tree curators saying "X belongs in Y" (as opposed to where it was when they looked at the tree), e.g. Quiscalus belongs in Icteridae, not Fringillidae.
 
 ## Discussion
+
+Equivalence may not be all or nothing; it depends on what kind of annotation we're talking about.  We could use partial equivalence, also known as versioning, to distinguish different degrees of node similarity.  Perhaps some annotations could be automatically transferred from 14.6 to 14.7, while others couldn't, or would require manual review before being transferred.
 
 I think the deeper question is: When an annotator (e.g. someone providing an OTU mapping, or extinctness determination) is providing information, what are they offered by way of explanation of how the annotation will be transferred in the future?  If they are given a rule, such as "your annotation will be applied to any node with the following properties: ..." or "your annotation will be applied according to the following algorithm", then they can judge for themselves whether the annotation they are about to provide is one they are going to stand by.  That is - rather than looking at when annotations should transfer or not, decide ahead of time on the rule for annotation transfer, and allow that to control the application of annotations in the first place.  The details of the rule then matter less, and the rule may be chosen the right comproise between human comprehension and automation.
