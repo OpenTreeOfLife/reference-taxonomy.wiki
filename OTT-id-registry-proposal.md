@@ -12,6 +12,7 @@ OT registry proposal
   2. Patches to OTT independent of any study; either written without benefit of UI, like the current patch systems, or using some as yet undesigned UI.
   3. When preparing a new OTT release, smasher needs a bunch of new OTT ids for "new" "taxa" coming in from
      new versions of source taxonomies.
+  4. OTT ids are stored in nexson files and it would be nice to know what old ones mean and whether 'meaning' has changed over time.
 
 ## What is in the registry?
 
