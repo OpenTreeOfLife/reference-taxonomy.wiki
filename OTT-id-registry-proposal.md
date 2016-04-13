@@ -36,7 +36,7 @@ A salient aspect of this proposal, compared to a previous proposal, is that taxo
 ## For a study or patch, what is the "resource" and what are its versions?
 
 I'll define a "taxonomic claim" (or just "claim") resource to be a
-document (possibly just part of a document) in any github repo
+document in any github repo
 intended to amend or correct OTT.  This covers the first two use
 cases.  For the new-taxa-from-study use case, the claim is written
 (created, versioned) during the curation process.  Versions are
