@@ -32,7 +32,7 @@ depend on which resource you're talking about.
 That is, we anchor OTT ids to a particular node in a particular version of an imported
 taxonomy, the version where the "taxon" was first seen by the OTT builder.
 
-A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any interpretation of node ids as referring to taxa, clades, etc. is outside the scope of the registry.
+A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any requirements on interpretation of node ids as referring to taxa, clades, etc. are outside the scope of the registry.
 
 ## For a study or patch, what is the "resource" and what are its versions?
 
@@ -47,18 +47,18 @@ The contents of a claim is written in the "claim language" yet to be
 designed.  (Probably JSON syntax, if that helps.)  Things the claim
 language has to be able to do are
 
-  1. provide a node namespace of some kind,
-  2. anchor the nodes in the taxonomic literature (ideally by
-       taxonomic name plus DOI; also Genbank ids and anything else
-       that might be useful for integration with other studies),
-  3. provide taxonomic relationships expressed in terms of these nodes
-       (i.e. between the "taxa" represented by the nodes)
-  4. relate these nodes to nodes defined outside this claim version,
+  1. provide an export-id namespace of some kind,
+  2. anchor the export-ids in the taxonomic literature (ideally by
+       taxonomic name plus DOI; also Genbank id and anything else
+       that might be useful for deciding whether another "taxon" (from another taxonomy or claim resource version) is the same as this one),
+  3. provide taxonomic relationships expressed in terms of these export-ids
+       (i.e. between the "taxa" represented by the ids)
+  4. relate these export-ids to nodes defined outside this claim version,
      e.g. to nodes in versions of other resources that already have
      OTT ids.
   5. permit comparison and analysis of successive versions of the
-     claim
-  6. support all the things people are asking for: "define new taxa",
+     claim resource
+  6. support the things people are asking for in regard to OTT: "define new taxa",
      change relationships, delete from OTT, align or disalign to other 
      resources, define synonyms, change spelling, set flags, etc.
 
@@ -74,7 +74,7 @@ etc. - every trick available.  Otherwise an opportunity for synthesis
 will be lost.  Matches can be made retrospectively (node id
 "synonyms") but better to get it right the first time.
 
-If at least one node has no registered node id:
+If at least one node has no suitable already-registered id:
 
   - Obtain provisional node ids from a registry API.  Invoke the
     service passing it the list of export-ids that are in need of OTT
@@ -142,11 +142,11 @@ types.
 
 ## Doesn't this mean you need copies of all versions of all resources (source taxonomies) on hand in order to use the registry?
 
-We use new OTT ids to 'refer' to old taxa in NCBI taxonomy, but how does the association get made? Typically we're only looking at a new version of NCBI taxonomy.
+We use new OTT ids to 'refer' to old "taxa" in NCBI taxonomy, but how does the association get made? Typically we're only looking at a new version of NCBI taxonomy.
 
 We can analyze the correspondence between old and new taxonomy versions offline, propose alignments, and store it for use by clients.  Typically I expect the alignment to simply match up nodes that have the same id, after confirming that the ids haven't been repurposed - I don't think any of our resources do such a thing, but it should probably be checked.  So what we compute is exceptions to alignment by id.
 
-So, we can turn what we have in the registry, e.g. OTT #7338 = NCBI.2014-05-02 #2456 (old), and use stored information that NCBI.2014-05-02 (old) ~= NCBI.2016-04-12 (new), to obtain something we can use, which is OTT #7338 ~= NCBI.2016-04-12 #2456 (new).
+So, we can take what we have in the registry, e.g. OTT #7338 = NCBI.2014-05-02 #2456 (old), and use stored information that NCBI.2014-05-02 #2456 (old) ~= NCBI.2016-04-12 #2456 (new), to obtain something we can use, which is OTT #7338 ~= NCBI.2016-04-12 #2456 (new).
 
 I think the typical user would consult OTT directly, rather than look at the registry.
 
