@@ -147,4 +147,4 @@ for all versions of OTT that got deployed (i.e. which version of NCBI, GBIF, etc
 
 I have initial versions of the resource and version tables adequate for OTT's (smasher's) purposes.
 
-The claim language needs to be designed and implemented, as a successor to [path language version 3](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/util/claim.py) ([slideshare](http://www.slideshare.net/jar375/rees-claimsievobio2014?qid=6c0c36dd-7f5d-468b-bf28-d1761dba6b8a&v=&b=&from_search=7)).
+The claim language needs to be designed and implemented, as a successor to [patch language version 3](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/util/claim.py) ([slideshare](http://www.slideshare.net/jar375/rees-claimsievobio2014?qid=6c0c36dd-7f5d-468b-bf28-d1761dba6b8a&v=&b=&from_search=7)).
