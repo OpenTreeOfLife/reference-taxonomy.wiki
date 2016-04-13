@@ -1,5 +1,3 @@
-OT registry proposal
-
 ## Requirements:
 
   1. Stability
