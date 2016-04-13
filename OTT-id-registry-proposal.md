@@ -141,9 +141,19 @@ choosing a special 'root' token to store in the parent-id column,
 where the version-spec or resource-spec would go for the other two
 types.
 
+## Doesn't this mean you need copies of all versions of all resources (source taxonomies) on hand in order to use the registry?
+
+We use new OTT ids to 'refer' to old taxa in NCBI taxonomy, but how does the association get made? Typically we're only looking at a new version of NCBI taxonomy.
+
+We can analyze the correspondence between old and new taxonomy versions offline, propose alignments, and store it for use by clients.  Typically I expect the alignment to simply match up nodes that have the same id, after confirming that the ids haven't been repurposed - I don't think any of our resources do such a thing, but it should probably be checked.  So what we compute is exceptions to alignment by id.
+
+So, we can turn what we have in the registry, e.g. OTT #7338 = NCBI.2014-05-02 #2456 (old), and use stored information that NCBI.2014-05-02 (old) ~= NCBI.2016-04-12 (new), to obtain something we can use, which is OTT #7338 ~= NCBI.2016-04-12 #2456 (new).
+
+I think the typical user would consult OTT directly, rather than look at the registry.
+
 ## Status
 
-The idea is much simpler to implement than it is to explain.
+The idea is very similar to what smasher does now without a registry, but codified to enable reasoning.  It is much simpler to implement than it is to explain.
 
 I have an initial list of resources and versions, with associations 
 for all versions of OTT that got deployed (i.e. which version of NCBI, GBIF, etc. was used to make each version of OTT).  And I have all the versions.  From this I can create registrations for all OTT ids, even those that have been discontinued.
