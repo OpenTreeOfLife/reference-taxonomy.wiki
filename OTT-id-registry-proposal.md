@@ -142,6 +142,8 @@ types.
 
 ## Status
 
+The idea is much simpler to implement than it is to explain.
+
 I have an initial list of resources and versions, with associations 
 for all versions of OTT that got deployed (i.e. which version of NCBI, GBIF, etc. was used to make each version of OTT).  And I have all the versions.  From this I can create registrations for all OTT ids, even those that have been discontinued.
 
