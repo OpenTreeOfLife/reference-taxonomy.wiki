@@ -24,13 +24,15 @@ something that specifies a version; to be discussed later.
 
 An export-id is a hook into the content of the version; for NCBI it
 would be an NCBI taxon id, but for some resources it might just be a
-name.  Heuristically an expot-id applied to two versions of the same
+name.  Heuristically an export-id applied to two versions of the same
 resource will probably give you something with similar function (the
 "same taxon"), but this is not a requirement, and how true it is may
 depend on which resource you're talking about.
 
 That is, we anchor OTT ids to a particular node in the imported
 taxonomy where the "taxon" was first seen.
+
+A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any interpretation of node ids as referring to taxa, clades, etc. is outside the scope of the registry.
 
 ## For a study or patch, what is the "resource" and what are its versions?
 
@@ -74,18 +76,18 @@ will be lost.  Matches can be made retrospectively (node id
 
 If at least one node has no registered node id:
 
-  . Obtain provisional node ids from a registry API.  Invoke the
+  - Obtain provisional node ids from a registry API.  Invoke the
     service passing it the list of export-ids that are in need of OTT
     ids.  The service returns one new OTT id per provided export-id,
     plus a "password" enabling one to complete the registration by
     providing the final version-spec to a second service.
 
-  . Store OTT ids in resource (resource = study nexson, OTT, etc.)
+  - Store OTT ids in resource (resource = study nexson, OTT, etc.)
 
-  . Write new version of resource, obtaining the new version's
+  - Write new version of resource, obtaining the new version's
     version-spec
 
-  . Invoke second API service passing it the password and the
+  - Invoke second API service passing it the password and the
     version-spec.  This completes the registration.
 
 ## Resources and versions
@@ -117,17 +119,15 @@ baked into the registration.
 The registry as described above could be stored in a set of CSV files,
 and/or in a database as simple tables.
 
-A resource table would associate a resource-spec with a resource
-description (TBD).
-
-A version table would associate a version-spec with a (resource-spec,
+* A resource table would associate a resource-spec with a resource
+  description (TBD).
+* A version table would associate a version-spec with a (resource-spec,
 selector) pair.  The association is 1-1 - no two versions can have the
 same combination of resource and selector.
-
-A node table would associate an OTT id with a (version-spec, export-id)
+* A node table would associate an OTT id with a (version-spec, export-id)
 pair, similarly.
 
-### Note
+#### Note
 
 The version and node tables could obviously combined into a single
 table, since they are both three-column tables with the same column
