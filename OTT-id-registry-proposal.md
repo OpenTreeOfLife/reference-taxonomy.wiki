@@ -18,8 +18,8 @@ At an abstract level, each OTT id is associated in the registry with a
 pair <version-spec, export-id>.  A 'version' (defined
 here by fiat) is a machine-readable, archivable particular snapshot of
 some resource, where a 'resource' is some potentially changing
-editable document or database, such as NCBI taxonomy.  A 'version-spec' is
-something that specifies a version; to be discussed later.
+editable document or database, such as NCBI taxonomy.  For example, if the resource is NCBI taxonomy (which changes over time), a version of it is a particular snapshot or download of the taxdump.tgz file from their web site.  (A 'version-spec' is
+something that specifies a version; to be discussed later.)
 
 An export-id is a hook into the content of the version; for NCBI it
 would be an NCBI taxon id, but for some resources it might just be a
@@ -28,8 +28,8 @@ resource will probably give you something with similar function (the
 "same taxon"), but this is not a requirement, and how true it is may
 depend on which resource you're talking about.
 
-That is, we anchor OTT ids to a particular node in the imported
-taxonomy where the "taxon" was first seen.
+That is, we anchor OTT ids to a particular node in a particular version of an imported
+taxonomy, the version where the "taxon" was first seen by the OTT builder.
 
 A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any interpretation of node ids as referring to taxa, clades, etc. is outside the scope of the registry.
 
