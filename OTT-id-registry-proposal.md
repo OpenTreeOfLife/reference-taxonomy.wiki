@@ -1,0 +1,150 @@
+OT registry proposal
+
+## Requirements:
+
+  1. Stability
+  2. Support provenance tracking (source and version awareness)
+    - distinguish versions of X from ongoing X
+
+## Use cases:
+
+  1. Mint OTT ids for user-added (study) taxa to put into a nexson file; an operation to be performed by the add-some-taxa user interface.
+  2. Patches to OTT independent of any study; either written without benefit of UI, like the current patch systems, or using some as yet undesigned UI.
+  3. When preparing a new OTT release, smasher needs a bunch of new OTT ids for "new" "taxa" coming in from
+     new versions of source taxonomies.
+
+## What is in the registry?
+
+At an abstract level, each OTT id is associated in the registry with a
+pair <version-spec, export-id>.  A 'version' (defined
+here by fiat) is a machine-readable, archivable particular snapshot of
+some resource, where a 'resource' is some potentially changing
+editable document or database, such as NCBI taxonomy.  A 'version-spec' is
+something that specifies a version; to be discussed later.
+
+An export-id is a hook into the content of the version; for NCBI it
+would be an NCBI taxon id, but for some resources it might just be a
+name.  Heuristically an expot-id applied to two versions of the same
+resource will probably give you something with similar function (the
+"same taxon"), but this is not a requirement, and how true it is may
+depend on which resource you're talking about.
+
+That is, we anchor OTT ids to a particular node in the imported
+taxonomy where the "taxon" was first seen.
+
+## For a study or patch, what is the "resource" and what are its versions?
+
+I'll define a "taxonomic claim" (or just "claim") resource to be a
+document (possibly just part of a document) in any github repo
+intended to amend or correct OTT.  This covers the first two use
+cases.  For the new-taxa-from-study use case, the claim is written
+(created, versioned) during the curation process.  Versions are
+particular versions of the document.
+
+The contents of a claim is written in the "claim language" yet to be
+designed.  (Probably JSON syntax, if that helps.)  Things the claim
+language has to be able to do are
+
+  1. provide a node namespace of some kind,
+  2. anchor the nodes in the taxonomic literature (ideally by
+       taxonomic name plus DOI; also Genbank ids and anything else
+       that might be useful for integration with other studies),
+  3. provide taxonomic relationships expressed in terms of these nodes
+       (i.e. between the "taxa" represented by the nodes)
+  4. relate these nodes to nodes defined outside this claim version,
+     e.g. to nodes in versions of other resources that already have
+     OTT ids.
+  5. permit comparison and analysis of successive versions of the
+     claim
+  6. support all the things people are asking for: "define new taxa",
+     change relationships, delete from OTT, align or disalign to other 
+     resources, define synonyms, change spelling, set flags, etc.
+
+Also see [here](https://github.com/OpenTreeOfLife/reference-taxonomy/wiki/Thoughts-on-'third-generation'-community-taxonomy-editing-system).
+
+## What has to happen for registration
+
+First, avoid minting new OTT ids.  Align "taxa" used inside the
+resource version under construction to nodes in OTT (preferably
+latest) or the registry in general, when possible, using TNRS,
+taxonomy alignment, resource version alignment, explicit directives,
+etc. - every trick available.  Otherwise an opportunity for synthesis
+will be lost.  Matches can be made retrospectively (node id
+"synonyms") but better to get it right the first time.
+
+If at least one node has no registered node id:
+
+  . Obtain provisional node ids from a registry API.  Invoke the
+    service passing it the list of export-ids that are in need of OTT
+    ids.  The service returns one new OTT id per provided export-id,
+    plus a "password" enabling one to complete the registration by
+    providing the final version-spec to a second service.
+
+  . Store OTT ids in resource (resource = study nexson, OTT, etc.)
+
+  . Write new version of resource, obtaining the new version's
+    version-spec
+
+  . Invoke second API service passing it the password and the
+    version-spec.  This completes the registration.
+
+## Resources and versions
+
+The registry will have to refer to versions, i.e. it will contain
+version-specs.  Version-specs will have to be as durable as any id in
+the registry.
+
+One way to do this is to register version-specs for versions, using
+almost the same apparatus as for nodes.  A version registration will
+need a resource-spec of some kind and some key that selects that
+version of the resource from the ones available.  A selector could be
+a date, hash, version number, or anything else that can be generally
+understood (intentially being vague given the wide variety of
+resources that need to be handled).
+
+It's important that version-specs be short since they are often
+repeated millions of times.
+
+Similarly, we'll also need durable resource-specs.  A resource
+registration should include information adequate to access the current
+version (today), with the understanding that the access method may
+need to change in the future.  It should therefore have some amount of
+accompanying description and documentation, although that needn't be
+baked into the registration.
+
+## Implementation
+
+The registry as described above could be stored in a set of CSV files,
+and/or in a database as simple tables.
+
+A resource table would associate a resource-spec with a resource
+description (TBD).
+
+A version table would associate a version-spec with a (resource-spec,
+selector) pair.  The association is 1-1 - no two versions can have the
+same combination of resource and selector.
+
+A node table would associate an OTT id with a (version-spec, export-id)
+pair, similarly.
+
+### Note
+
+The version and node tables could obviously combined into a single
+table, since they are both three-column tables with the same column
+types (assuming version-specs are positive integers, and why not).
+This has the advantage of simplifying the API and ensuring that node
+ids and version ids never collide.
+
+The resource table could also be combined with the other two by
+choosing a special 'root' token to store in the parent-id column,
+where the version-spec or resource-spec would go for the other two
+types.
+
+## Status
+
+I have an initial list of resources and versions, with associations 
+for all versions of OTT that got deployed (i.e. which version of NCBI, GBIF, etc. was used to make each version of OTT).  And I have all the versions.  From this I can create registrations for all OTT ids, even those that have been discontinued.
+
+I have initial versions of the resource and version tables adequate for OTT's (smasher's) purposes.
+
+The claim language needs to be designed and implemented, as a successor to [path language version 3](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/util/claim.py) ([slideshare](http://www.slideshare.net/jar375/rees-claimsievobio2014?qid=6c0c36dd-7f5d-468b-bf28-d1761dba6b8a&v=&b=&from_search=7)).
