@@ -124,6 +124,8 @@ same combination of resource and selector.
 * A node table would associate an OTT id with a (version-spec, export-id)
 pair, similarly.
 
+There are many other design options.  For example we could just use (resource-spec, selector) pairs for version-specs, making the node table four columns instead of three.  This could be seen as a simplification, but it would multiply the size of the registry files many times over.
+
 #### Note
 
 The version and node tables could obviously combined into a single
