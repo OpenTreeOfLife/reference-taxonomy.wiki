@@ -76,18 +76,15 @@ will be lost.  Matches can be made retrospectively (node id
 
 If at least one node has no suitable already-registered id:
 
-  - Obtain provisional node ids from a registry API.  Invoke the
+1. Obtain provisional node ids from a registry API.  Invoke the
     service passing it the list of export-ids that are in need of OTT
     ids.  The service returns one new OTT id per provided export-id,
     plus a "password" enabling one to complete the registration by
     providing the final version-spec to a second service.
-
-  - Store OTT ids in resource (resource = study nexson, OTT, etc.)
-
-  - Write new version of resource, obtaining the new version's
+2. Store OTT ids in resource (resource = study nexson, OTT, etc.)
+3. Write new version of resource, obtaining the new version's
     version-spec
-
-  - Invoke second API service passing it the password and the
+4. Invoke second API service passing it the password and the
     version-spec.  This completes the registration.
 
 ## Resources and versions
