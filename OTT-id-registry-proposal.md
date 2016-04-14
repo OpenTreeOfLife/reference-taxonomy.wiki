@@ -7,7 +7,7 @@
 
 ## Use cases:
 
-  1. Mint OTT ids for user-added (study) taxa to put into a nexson file; an operation to be performed by the add-some-taxa user interface.
+  1. Mint OTT ids for user-added (study) "taxa" to put into a nexson file; an operation to be performed by the add-some-taxa user interface.
   2. Patches to OTT independent of any study; either written without benefit of UI, like the current patch systems, or using some as yet undesigned UI.
   3. When preparing a new OTT release, smasher needs a bunch of new OTT ids for "new" "taxa" coming in from
      new versions of source taxonomies.
@@ -32,7 +32,9 @@ depend on which resource you're talking about.
 That is, we anchor OTT ids to a particular node in a particular version of an imported
 taxonomy, the version where the "taxon" was first seen by the OTT builder.
 
-A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any requirements on interpretation of node ids as referring to taxa, clades, etc. are outside the scope of the registry.
+A salient aspect of this proposal, compared to a previous proposal, is that taxonomic relationships are not in the registry.  They are in things *referenced* by the registry (versions), but not in the registry itself.  Any requirements on interpretation of OTT ids as referring to taxa, clades, etc. are outside the scope of the registry.
+
+The *intent* is that an OTT id refer to an equivalence class of nodes, usually nodes in different versions all considered to have the same interpretation (maybe to "represent the same taxon"). The particular equivalence class would be the one containing the node named in the OTT id's registration. But how those equivalence classes are to be constituted is up to the application layer, not the registry, and unlike the registrations, may change as new information becomes available.
 
 ## For a study or patch, what is the "resource" and what are its versions?
 
@@ -71,12 +73,12 @@ resource version under construction to nodes in OTT (preferably
 latest) or the registry in general, when possible, using TNRS,
 taxonomy alignment, resource version alignment, explicit directives,
 etc. - every trick available.  Otherwise an opportunity for synthesis
-will be lost.  Matches can be made retrospectively (node id
+will be lost.  Matches can be made retrospectively (OTT id
 "synonyms") but better to get it right the first time.
 
 If at least one node has no suitable already-registered id:
 
-1. Obtain provisional node ids from a registry API.  Invoke the
+1. Obtain provisional OTT ids from a registry API.  Invoke the
     service passing it the list of export-ids that are in need of OTT
     ids.  The service returns one new OTT id per provided export-id,
     plus a "password" enabling one to complete the registration by
@@ -131,7 +133,7 @@ There are many other design options.  For example we could just use (resource-sp
 The version and node tables could obviously combined into a single
 table, since they are both three-column tables with the same column
 types (assuming version-specs are positive integers, and why not).
-This has the advantage of simplifying the API and ensuring that node
+This has the advantage of simplifying the API and ensuring that OTT
 ids and version ids never collide.
 
 The resource table could also be combined with the other two by
