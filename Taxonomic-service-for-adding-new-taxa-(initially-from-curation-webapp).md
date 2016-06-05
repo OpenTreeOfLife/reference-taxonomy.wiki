@@ -1,1 +1,0 @@
-# Adding new taxa to the OpenTree Taxonomy
