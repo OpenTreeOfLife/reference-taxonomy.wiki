@@ -1,10 +1,10 @@
 (Supersedes a previous proposal)
 
-Anchor OTT ids using an analog of literature references. Each OTT id, in practice, comes from some taxon record in some version of some source taxonomy.  For example, OTT id 244265 comes from record 40674 in the 2013-02-27 version of NCBI Taxonomy.  (Call something like "record 40674 in the 2013-02-27 version of NCBI Taxonomy" a "versioned taxon record".)
+Anchor OTT ids using an analog of literature references. Each OTT id, in practice, refers to some taxon record in some version of some source taxonomy.  For example, OTT id 244265 refers to record 40674 in the 2013-02-27 version of NCBI Taxonomy.  (Call something like "record 40674 in the 2013-02-27 version of NCBI Taxonomy" a "versioned taxon record".)
 
-By anchoring to a particular version of the source, instead of just to the source series (NCBI, GBIF, etc.), we defend against changes in the source taxonomy between versions, specifically deletions and incompatible changes.  (I am not aware of any cases of incompatible changes to ids in sources, but it could happen.)
+By anchoring to a particular version of the source taxonomy, instead of just to the source taxonomy series (NCBI, GBIF, etc.), we defend against changes in the source taxonomy between versions, specifically deletions and incompatible changes.  (I am not aware of any cases of incompatible changes to ids in sources, but it could happen.)
 
-So the registry is just a four-column write-once table, with columns OTT id, source taxonomy series (e.g. 'ncbi'), source taxonomy date (or other version number - e.g. SILVA has its own numbering), and source taxon id.
+So the registry is just a four-column write-once table, with columns OTT id, source taxonomy series (e.g. 'ncbi'), source taxonomy date (or other version number - e.g. SILVA has its own numbering), and source taxon record id.
 
 To do anything with this, we need a way to find correspondences between OTT ids and versioned source records other than the record the OTT id has as its registration.  There are two cases
 
