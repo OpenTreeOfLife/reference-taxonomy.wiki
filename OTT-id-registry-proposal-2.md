@@ -6,12 +6,12 @@ By anchoring to a particular version of the source taxonomy, instead of just to 
 
 So the registry is just a four-column write-once table, with columns OTT id, source taxonomy series (e.g. 'ncbi'), source taxonomy date (or other version number - e.g. SILVA has its own numbering), and source taxon record id.
 
-To do anything with this, we need a way to find correspondences between OTT ids and versioned source records other than the record the OTT id has as its registration.  There are two cases
+To do anything with this, we need a way to find correspondences between OTT ids and versioned source records other than the record the OTT id has as its registration. E.g. consider OTT id 244265 = record 40674 in the 2013-02-27 version of NCBI Taxonomy. How does this compare to:
 
-1. An id in the same source series, e.g. NCBI taxon id 40674 in the 2014-01-06 version of NCBI Taxonomy
-2. An id in a different source version, e.g. GBIF taxon id 359 in the 2013-07-02 version of the GBIF backbone
+1. A record in the same source series, e.g. NCBI taxon id 40674 in the 2014-01-06 version of NCBI Taxonomy
+2. A record in a different source version, e.g. GBIF taxon id 359 in the 2013-07-02 version of the GBIF backbone
 
-Both of these are instances of the 'alignment' problem that has to be solved in order to build OTT, and we have a heuristic solution for that.  The alignment policy is independent of the registry or the 'identity' of an OTT taxon.
+Both of these are instances of the 'alignment' problem that has to be solved in order to build OTT, and we have a heuristic solution for that.  The alignment policy is independent of the registry or the 'identity' of an OTT taxon, so it can be modified without changing the 'identity' associated with the OTT id.
 
 For expedience one might choose not to align NCBI Taxonomy versions to one other; we could just assume that taxon ids correspond.  But to be rigorous, they really ought to be aligned, to make sure nothing funny is going on.
 
