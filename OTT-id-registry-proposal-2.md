@@ -18,3 +18,7 @@ For expedience one might choose not to align NCBI Taxonomy versions to one other
 There may be cases where we want to shift from one versioned source id to another for what appears to be the "same" taxon.  Perhaps the earlier one is too vague or sparse, or contains an error.  In this situation we could mint a new OTT id for the "better" source, and perhaps make a link between the two (representing the heuristic hypothesis that the OTT ids "denote" the "same" "taxon").
 
 But in no circumstances would the registration of an OTT id change (replacing its versioned source id with a different one).
+
+*Relationships in OTT:* It's important to understand that relationships (parent/child) in the Open Tree taxonomy are hypotheses, or heuristic conclusions, based on information provided by the source taxonomies. If OTT says that GBIF v1 taxon X is a child of NCBI v2 taxon Y, that is just a heuristic inference, since neither of the taxonomies directly addresses the question of how X relates to Y.  The relationships are *not* definitive of the OTT id.  The relationships can be wrong due to misinterpretation of the source taxonomies, or flaws in the logic or heuristics.  So to fully understand the stable identity associated with an OTT id, and its relationships, you have to look at the versioned source taxonomies, not at any OTT version.  - Not that any sane person will do this.
+
+And if you do that, you will find that the source taxonomy doesn't tell you everything that you would like to know, and you will still have to make blind guesses in order to make progress.
