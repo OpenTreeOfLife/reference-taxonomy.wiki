@@ -1,4 +1,4 @@
-(Supersedes a previous proposal)
+(basically a rewrite of [[OTT id registry proposal]].  I repeat myself.)
 
 Anchor OTT ids using an analog of literature references. Each OTT id, in practice, refers to some taxon record in some version of some source taxonomy.  For example, OTT id 244265 refers to record 40674 in the 2013-02-27 version of NCBI Taxonomy.  (Call something like "record 40674 in the 2013-02-27 version of NCBI Taxonomy" a "versioned taxon record".)
 
