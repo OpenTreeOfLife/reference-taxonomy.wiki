@@ -1,4 +1,4 @@
-*WITHDRAWN. See [[OTT id registry proposal 2]] for a different proposal*
+*See [[OTT id registry proposal 2]] for a different articulation of the same idea.*
 
 ## Requirements:
 
