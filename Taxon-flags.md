@@ -4,7 +4,7 @@ The possible values in that field are:
  * 'Incertae sedis'-like flags
      * `incertae_sedis` - in source taxonomy, was a member of an "incertae sedis" container (also "unallocated", "unclassified", "mitosporic")
      * `incertae_sedis_inherited` - descends from a node flagged `incertae_sedis`
-     * `major_rank_conflict` - in source taxonomy, there is a gap between the node's rank and its parent's rank, while there is a sibling not showing such a gap.  Only applied in certain sources, e.g. GBIF but not NCBI.  Equivalent to `incertae\_sedis`
+     * `major_rank_conflict` - in source taxonomy, there is a gap between the node's rank and its parent's rank, while there is a sibling not showing such a gap.  Only applied in certain sources, e.g. GBIF but not NCBI.  Equivalent to `incertae_sedis`
      * `major_rank_conflict_inherited` - descends from a node flagged `major_rank_conflict`
      * `unplaced` (new in OTT 2.9) - equivalent to `incertae_sedis`.  The nodes's parent is inconsistent with OTT, i.e. does not fit into the hierarchy, so the node has been made to be a child of the MRCA of the children of the inconsistent taxon
      * `unplaced_inherited` - descends from a node flagged `unplaced`
