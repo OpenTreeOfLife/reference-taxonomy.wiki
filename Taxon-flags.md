@@ -2,39 +2,39 @@ The last column in the taxonomy.tsv file in the [interim taxonomy file format](.
 
 The possible values in that field are:
  * 'Incertae sedis'-like flags
-     * `incertae\_sedis` - in source taxonomy, was a member of an "incertae sedis" container
+     * `incertae\_sedis` - in source taxonomy, was a member of an "incertae sedis" container (also "unallocated", "unclassified", "mitosporic")
      * `incertae\_sedis\_inherited` - descends from a node flagged `incertae\_sedis`
      * `major\_rank\_conflict` - in source taxonomy, there is a gap between the node's rank and its parent's rank, while there is a sibling not showing such a gap.  Only applied in certain sources, e.g. GBIF but not NCBI.  Equivalent to `incertae\_sedis`
      * `major\_rank\_conflict\_inherited` - descends from a node flagged `major\_rank\_conflict`
      * `unplaced` (new in OTT 2.9) - equivalent to `incertae\_sedis`.  The nodes's parent is inconsistent with OTT, i.e. does not fit into the hierarchy, so the node has been made to be a child of the MRCA of the children of the inconsistent taxon
      * `unplaced\_inherited` - descends from a node flagged `unplaced`
+     * `environmental` - child of a node whose name contains the strings "environmental samples" or "mycorrhizal samples". Equivalent to `incertae\_sedis`
+     * `environmental_inherited` - descends from a node flagged "environmental"
      * `sibling_higher` - has a sibling with a higher rank, e.g. subfamily with a sibling that's a family.  Similar to major\_rank\_conflict, but the situation is maybe not serious enough to warrant suppression.
      * `inconsistent` (new in OTT 2.9) - a placeholder or "tombstone" for a taxon that has been removed due to its being inconsistent with higher priority taxa (judged to be not a clade).  Does not have children, and can generally be ignored.
      * `merged` (OTT 2.9) - similar to `inconsistent`, but the children were directly placed in a larger taxon
  * Other flags
      * `barren` - there are only higher taxa at and below this node, no species or unranked tips
-     * `environmental` - child of an NCBI node whose name contains the word "environmental". Equivalent to `incertae\_sedis`
-     * `environmental_inherited` - descends from a node flagged "environmental"
      * `extinct` - node is annotated as extinct (usually but not always by IRMNG)
      * `extinct\_inherited` - descends from a node flagged `extinct`. 
      * `hidden` - marked hidden due to Open Tree curatorial decision (e.g. microbes from GBIF)
      * `hidden_inherited` - descends from node flagged `hidden`
      * `hybrid` - taxon name contains "hybrid" or " x " indicating that it is a hybrid.  Also, any node descended from such a node.
      * `infraspecific` - descends from a node with rank "species"
-     * `not\_otu` - the name suggests that this is not a taxon.  Keywords interpreted this way include "unidentified", "unknown", "metagenome", "other sequences", "artificial", "libraries", "tranposons".  Also "sp." when at the end of a name.  Also, any node descended from such a node.
+     * `not\_otu` - the name suggests that this is not a taxon.  Keywords interpreted this way include "uncultured", "unclassified", "unidentified", "unknown", "metagenome", "other sequences", "artificial", "libraries", "tranposons", and a few others.  Also "sp." when at the end of a name.  Also, any node descended from such a node.  This flag is applied to NCBI taxa but not to SILVA taxa.
      * `viral` - the taxon name suggests that it has something to do with viruses.  Also, any node descended from such a node.
-     * `was\_container` - this used to be a container pseudo-taxon (incertae sedis, unclassified, environmental samples, etc.) but its children have all been flagged and moved to the node's parent
+     * `was\_container` - this node used to be a container pseudo-taxon (incertae sedis, environmental samples, etc.) but its children have all been flagged and moved to the node's parent
 
  * Deprecated flags: (occur in old versions of OTT but not current ones)
-     * major\_rank\_conflict\_direct - deprecated, former name for "major\_rank\_conflict"
-     * unclassified - this is NCBI's way of saying incertae sedis
-     * unclassified\_inherited - descends from a node flagged "unclassified"
-     * sibling_lower (deprecated as of OTT 2.9)
-     * tattered (deprecated as of OTT 2.9 in favor of "was\_container")
-     * tattered_inherited (deprecated as of OTT 2.9 in favor of "unplaced" and "unplaced\_inherited")
-     * edited - the taxon has been subject to an ad hoc edit ("patch")
-     * forced_visible - not currently used
-     * extinct\_direct - superseded by "extinct"
+     * `major\_rank\_conflict\_direct` - superseded by `was_container`
+     * `unclassified` - this is NCBI's way of saying incertae sedis
+     * `unclassified\_inherited` - descends from a node flagged `unclassified`
+     * `sibling_lower` (deprecated as of OTT 2.9)
+     * `tattered` (deprecated as of OTT 2.9 in favor of `was\_container`)
+     * `tattered_inherited` (deprecated as of OTT 2.9 in favor of `unplaced` and `unplaced\_inherited`)
+     * `edited` - the taxon has been subject to an ad hoc edit ("patch")
+     * `forced_visible` - not currently used
+     * `extinct\_direct` - superseded by `was_container`
 
 For more detail see the [taxomachine source code](https://github.com/OpenTreeOfLife/taxomachine/blob/master/src/main/java/org/opentree/taxonomy/OTTFlag.java) and the [smasher source code](https://github.com/OpenTreeOfLife/reference-taxonomy/blob/master/org/opentreeoflife/smasher/Taxonomy.java).
 
