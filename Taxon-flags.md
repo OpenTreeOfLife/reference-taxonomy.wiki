@@ -4,13 +4,13 @@ The possible values in that field are:
  * 'Incertae sedis'-like flags
      * `incertae_sedis` - in source taxonomy, was a member of an "incertae sedis" container (also "unallocated", "unclassified", "mitosporic")
      * `incertae_sedis_inherited` - descends from a node flagged `incertae_sedis`
-     * `major_rank_conflict` - in source taxonomy, there is a gap between the node's rank and its parent's rank, while there is a sibling not showing such a gap.  Only applied in certain sources, e.g. GBIF but not NCBI.  Equivalent to `incertae_sedis`
+     * `major_rank_conflict` - in source taxonomy, there is a gap, skipping a Linnaean rank, between the node's rank and its parent's rank, while there is a sibling not showing such a gap. For example, a genus in an order that has a sibling that is a family. This flag is only applied in certain sources, e.g. GBIF, which happen to represent "incertae sedis" in this way. Does not apply to NCBI.  Equivalent to `incertae_sedis`
      * `major_rank_conflict_inherited` - descends from a node flagged `major_rank_conflict`
      * `unplaced` (new in OTT 2.9) - equivalent to `incertae_sedis`.  The nodes's parent is inconsistent with OTT, i.e. does not fit into the hierarchy, so the node has been made to be a child of the MRCA of the children of the inconsistent taxon
      * `unplaced_inherited` - descends from a node flagged `unplaced`
      * `environmental` - child of a node whose name contains the strings "environmental samples" or "mycorrhizal samples". Equivalent to `incertae_sedis`
      * `environmental_inherited` - descends from a node flagged "environmental"
-     * `sibling_higher` - has a sibling with a higher rank, e.g. subfamily with a sibling that's a family.  Similar to major_rank_conflict, but the situation is maybe not serious enough to warrant suppression.
+     * `sibling_higher` - has a sibling with a higher rank, where `major_rank_conflict` does not apply.  For example: a subfamily with a sibling that's a family.  Similar to , but the situation is maybe not serious.
      * `inconsistent` (new in OTT 2.9) - a placeholder or "tombstone" for a taxon that has been removed due to its being inconsistent with higher priority taxa (judged to be not a clade).  Does not have children, and can generally be ignored.
      * `merged` (OTT 2.9) - similar to `inconsistent`, but the children were directly placed in a larger taxon
  * Other flags
