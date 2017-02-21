@@ -10,7 +10,7 @@ The possible values in that field are:
      * `unplaced_inherited` - descends from a node flagged `unplaced`
      * `environmental` - child of a node whose name contains the strings "environmental samples" or "mycorrhizal samples". Equivalent to `incertae_sedis`
      * `environmental_inherited` - descends from a node flagged "environmental"
-     * `sibling_higher` - has a sibling with a higher rank, where `major_rank_conflict` does not apply.  For example: a subfamily with a sibling that's a family.  Similar to , but the situation is maybe not serious.
+     * `sibling_higher` - has a sibling with a higher rank, where `major_rank_conflict` does not apply.  For example: a subfamily with a sibling that's a family.  Similar to `major_rank_conflict`, but treatment as incertae sedis is not definitely warranted.  Currently this only serves as a warning to a human browsing the taxonomy; it has no effect on assembly.
      * `inconsistent` (new in OTT 2.9) - a placeholder or "tombstone" for a taxon that has been removed due to its being inconsistent with higher priority taxa (judged to be not a clade).  Does not have children, and can generally be ignored.
      * `merged` (OTT 2.9) - similar to `inconsistent`, but the children were directly placed in a larger taxon
  * Other flags
