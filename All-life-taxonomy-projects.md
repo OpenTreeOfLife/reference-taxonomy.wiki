@@ -107,6 +107,11 @@ synthetic tree)
     for wider coverage
   * Does not do its own curation, except under duress
 
+OneZoom
+
+  * Almost entirely based on Open Tree taxonomy
+  * Minor changes such as substituting a better mammals subtree
+
 Encyclopedia of Life
 
   * EOL does not have its own taxonomy; it relies on outside sources
