@@ -92,6 +92,19 @@ IUCN Red List
   * Application: species conservation
   * Controlled by restrictive terms of use
 
+Systema Naturae 2000
+
+  * Application: bring Linnaeus  up to date? research needed
+
+Wikidata
+
+  * Application: general reference work.  research needed
+
+Wikispecies
+
+  * Application: general references work.  research needed
+  * Not to be confused with wikidata.  Separate projects, different people
+
 Union4
 
   * This was published, once, with a list of distinguished authors,
@@ -117,6 +130,7 @@ Encyclopedia of Life
   * EOL does not have its own taxonomy; it relies on outside sources
     for taxonomic information.
 
+Undoubtedly there are others.
 
 ## Species databases (non-taxonomic)
 
@@ -172,3 +186,5 @@ LSPN (Bacteria)
   * Nomenclaturally authoritative checklist
   * The work of a single person, I believe
   * Costs money, I believe
+
+and hundreds of others.
