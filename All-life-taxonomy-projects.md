@@ -185,6 +185,6 @@ LSPN (Bacteria)
 
   * Nomenclaturally authoritative checklist
   * The work of a single person, I believe
-  * Costs money, I believe
+  * Access license costs money, I believe
 
 and hundreds of others.
