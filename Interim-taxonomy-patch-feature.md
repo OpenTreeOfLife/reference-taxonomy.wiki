@@ -27,8 +27,9 @@ but before unique taxon identifiers (OTT ids) are assigned (or reassigned) to ta
 Patches can therefore refer to parts of any of the input taxonomies,
 or to details of the way in which they were combined.
 
-<a name="adding_editing_taxa"/>
-## Adding / editing taxa in OTT
+
+## Adding / editing taxa in OTT <a name="adding_editing_taxa"/>
+
 In order to add or modify taxa in OTT, you must add the required operation to a text file (a _patch file_) that gets processed at the end of OTT assembly. The simplest way to modify a patch file is directly on github.com (i.e. this site). There are instructions at the bottom of this page for [editing the files locally and uploading to github](#modifying_ott_locally) . 
 
 Names of patch files should end in '.tsv' (for tab-separated values).
@@ -44,8 +45,9 @@ Names of patch files should end in '.tsv' (for tab-separated values).
 If you create a new file make sure that the name ends in .tsv, and consists of only letters, digits, hyphen (-), underscore (_), or dot (.).
 
 
-<a name="patch_file_format"/>
-## Format of the patch file
+
+## Format of the patch file <a name="patch_file_format"/>
+
 This is not a very tasteful or flexible notation; that it why this is the _interim_ patch feature, not the patch feature.  We hope that this mechanism will be replaced with something better in the future.
 
 Each patch file is a plain (UTF-8) text file containing a tab-delimited table.  Blank rows and rows beginning with '#' are ignored. Please make liberal use of comment lines '#' to explain the reason for the change.
@@ -63,44 +65,44 @@ If neither name1 nor name2 is a homonym (of some other name) then context can be
 
 The commands are:
 
-<a name="add_command"/>
-### add - taxon1 is a (probably new) child of taxon2
+
+### add - taxon1 is a (probably new) child of taxon2 <a name="add_command"/>
 
 * taxon2 should already exist in the taxonomy.
 * If taxon1 already exists, no action is taken.  The command is flagged as an error if taxon1's parent is other than taxon2, or if its rank is not as given.
 * Otherwise taxon1 is added to the taxonomy as a child of taxon2, with the specified rank.
 
-<a name="synonym_command"/>
-### synonym - name1 is a name for taxon2
+
+### synonym - name1 is a name for taxon2 <a name="synonym_command"/>
 
 * taxon2 should already exist in the taxonomy.
 * If name1 is already a name for taxon2, no action is taken.
 * Otherwise name1 is added as a name for taxon2 (i.e. a synonym of name2).
 * The rank field should be blank.
 
-<a name="move_command"/>
-### move - change taxon1's parent
+
+### move - change taxon1's parent <a name="move_command"/>
 
 * taxon1 and taxon2 should already exist.
 * taxon2 is made to be the parent of taxon1.
 * The rank of taxon1 is made to be as specified.
 
-<a name="prune_command"/>
-### prune - delete a taxon and its descendants
+
+### prune - delete a taxon and its descendants <a name="prune_command"/>
 
 * taxon1 should exist; if it doesn't no action is taken.
 * name2 should be blank.
 
-<a name="elide_command"/>
-### elide - delete a taxon but not its descendants
+
+### elide - delete a taxon but not its descendants <a name="elide_command"/>
 
 Its children are altered so that their parent becomes the parent of the deleted taxon.
 
 * taxon1 should exist; if it doesn't no action is taken.
 * name2 should be blank.
 
-<a name="sourceInfo"/>
-### sourceInfo field
+
+### sourceInfo field <a name="sourceInfo"/>
 
 This is used to provide source or provenance information for newly added taxa. If you are adding a new taxon, **under no circumstances should this field be left empty.**
 * The value should be either a [URI](https://tools.ietf.org/html/rfc3986) or a [CURIE](http://www.w3.org/TR/curie/).
@@ -125,8 +127,9 @@ the 'opentree' issue tracker
 Absent any other kind of provenance, provide a URL that goes to an 
 explanation of the name.
 
-<a name="modifying_ott_locally"/>
-## Modifying a patch file on your local machine
+
+## Modifying a patch file on your local machine <a name="modifying_ott_locally"/>
+
 Instructions for this coming soon. Reading up on git would be a good place to start. Here are a few places to start:
 * http://git-scm.com/documentation
 * http://www.sbf5.com/~cduan/technical/git/
