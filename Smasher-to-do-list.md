@@ -14,10 +14,10 @@ for smasher and a more conventional repository structure.
 An alignment should take a Node to a Node, not a Taxon to a Taxon.
 That is, Synonyms should map to either Synonyms or Taxons, and it
 should be possible for a Taxon to map to a Synonym.  (I think that if
-we did this there would be a direct name match between aligned Nodes.)
+we did this there would be a direct or very close name match any time two Nodes were aligned.)
 This change would require an overhaul of all the code that makes use
 of alignments (to move synonym link logic out into the code making use
-of the alignment), but I think the result would be cleaner and perhaps
+of the alignment), but I think the result would be cleaner, more accurate, and easier to understand, and perhaps
 could provide better metadata for downstream users.
 
 More effort should be made to distinguish objective synonyms from
