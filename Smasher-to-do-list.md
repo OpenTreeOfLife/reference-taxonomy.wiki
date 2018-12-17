@@ -1,3 +1,5 @@
+Here are some reflections on smasher, based on experience working on it through about 2017.
+
 ## Organization
 
 There should be a smasher repository, separate from the Open Tree
