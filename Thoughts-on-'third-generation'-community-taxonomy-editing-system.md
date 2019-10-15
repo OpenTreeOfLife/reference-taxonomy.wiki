@@ -1,3 +1,5 @@
+See also: [[Declarative 'patch' system]]
+
 While the open tree reference taxonomy assembly tool now has two generations of taxonomy editing features, it has become increasingly clear that neither version is adequate for imagined future applications, and we can learn from and improve on both.  Here are some thoughts on what the third generation system ought to be like.
 
 Major goals for such a system:
