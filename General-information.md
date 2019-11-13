@@ -1,5 +1,7 @@
 This page describes the taxonomy used by the Open Tree of Life project.
 
+There is a writeup on the assembly process and on the taxonomy: [Automated assembly of a reference taxonomy for phylogenetic data synthesis](https://doi.org/10.3897/BDJ.5.e12581).  This wiki page predates that article.
+
 The taxonomy is a merge of [SILVA](http://www.arb-silva.de/), [NCBI/Genbank Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), the [GBIF "nub" taxonomy](http://ecat-dev.gbif.org/about/nub/), Index Fungorum, IRMNG, and a few others. There is a list of requirements for potential new inputs into OTT, see below.
 
 ## Release notes
