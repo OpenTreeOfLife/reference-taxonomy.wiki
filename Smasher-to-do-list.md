@@ -77,10 +77,21 @@ We might want to put the alignment information (source taxonomies
 other than the first in the list) in a separate file, so that users of
 the taxonomy don't have to parse out this comma-separated field of limited value.
 
-## Open tree reference taxonomy
+## Open tree curation taxonomy
 
 More use should be made of ad hoc taxonomies, rather than patch
 directives ('alignments' and 'adjustments').  So, Open Tree should
 have its own special source taxonomy / synonyms file expressing as much as possible
 of the information that is now in python code.  Not everything can be
 handled this way, but many homonyms, synonyms, and taxonomic relationships could be.
+
+We resisted doing this because we thought we could stay out of the curation business, but that was not to be. It should also contain the separation taxa.
+
+It would include *only* the names occurring in edit directives (and in the separation taxa, and maybe a handful of others) - there is no need to repeat information found in other taxonomies, except for structural reasons. This requires designing a nice readable and editable textual format for the taxonomy (maybe reuse proposition.py somehow? but should be more concise).
+
+It should probably contain all of the separation taxonomy.
+
+The taxonomy would be written out in the usual form and could become the first taxonomy in the priority order. There could still be propositions as post-assembly edits if necessary, but when possible an edit should be made on the curation taxonomy, not as a patch.
+
+As a starting point, you could just make a list of all the taxa mentioned in patches, then make a spanning tree from OTT somehow, to get the topology relating them correct (where to put them to the separation taxonomy).
+
